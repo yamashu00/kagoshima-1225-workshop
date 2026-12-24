@@ -206,6 +206,12 @@ tr.core td{font-weight:700}
 tr.core td.t{color:var(--accent)}
 .toc-list a.cur{box-shadow:inset 4px 0 0 var(--accent)}
 .pick[aria-checked="true"]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.paid{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;border:1.5px solid currentColor;padding:0 7px;margin-left:10px;vertical-align:3px;line-height:1.7;white-space:nowrap;opacity:.85}
+.card .paid{margin:4px 0 0;display:table}
+.free{border:2px dashed var(--inv-fg);padding:8px 12px;margin:8px 0 12px;max-width:65ch;font-size:15px}
+.free b{display:inline-block;font-size:12px;letter-spacing:.06em;margin-right:10px;background:var(--inv-fg);color:var(--inv-bg);padding:0 6px}
+table.plan td.ok{font-weight:700}
+table.plan td.ng{opacity:.7}
 .example{border:2px dashed var(--inv-fg);padding:16px 18px 10px;margin:28px 0 18px}
 .ex-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:4px}
 .ex-label{font-family:var(--f-display);font-weight:800;font-size:13px;letter-spacing:.14em;background:var(--inv-fg);color:var(--inv-bg);padding:3px 12px}
@@ -388,11 +394,11 @@ footer{border-top:6px solid var(--line);margin-top:56px;padding-top:18px;font-si
     <h3><span class="tag">実践紹介 · 15分</span>今日の道具で、ここまでできる</h3>
     <p>はじめに、山本がふだん神山まるごと高専でしていることを紹介します。どれも、このあとのワークで使う道具の組み合わせです。見たあとに、同じことを自分の業務で1つずつ試します。</p>
     <div class="cards intro-cards">
-      <a class="card link-card" href="#k5"><b>授業準備：プリント・スライド・小テストを一式で</b><small>授業の設計が固まると、プリント・スライド・小テストまで同じ型で一度にできる流れにしています。小テストづくりは10〜15分かかっていたのが、ほぼ0分に。スライドの時間は半分以下に。</small><span class="to">→ Work 2「スキル」で試す</span></a>
-      <a class="card link-card" href="#k2"><b>会議と連絡：記録と情報集めを手放す</b><small>会議が終わると、要約が参加者全員に届く。外部の方とのメールと議事録から、日程・当日の流れを表にまとめてもらう。</small><span class="to">→ Work 1「予定調整」で試す</span></a>
+      <a class="card link-card" href="#k5"><b>授業準備：プリント・スライド・小テストを一式で</b><span class="paid">有償版</span><small>授業の設計が固まると、プリント・スライド・小テストまで同じ型で一度にできる流れにしています。小テストづくりは10〜15分かかっていたのが、ほぼ0分に。スライドの時間は半分以下に。</small><span class="to">→ Work 2「スキル」で試す</span></a>
+      <a class="card link-card" href="#k2"><b>会議と連絡：記録と情報集めを手放す</b><span class="paid">有償版</span><small>会議が終わると、要約が参加者全員に届く。外部の方とのメールと議事録から、日程・当日の流れを表にまとめてもらう。</small><span class="to">→ Work 1「予定調整」で試す</span></a>
       <a class="card link-card" href="#k4"><b>面談の記録：録音ボタンだけで、チームの記録に</b><small>面談を録音すると、夜のうちに文字起こしが学生ごとの記録に入る。160人の学生を、担当だけでなくチームで支える。</small><span class="to">→ Work 3「集計の自動化」で試す</span></a>
     </div>
-    <p class="note">それぞれの詳しい説明は、第2部（神山まるごと高専のやり方）にあります。カードを押すと移動します。</p>
+    <p class="note">それぞれの詳しい説明は、第2部（神山まるごと高専のやり方）にあります。カードを押すと移動します。<span class="paid">有償版</span> の印は、有償版（Google AI Pro for Education）の機能を使っている所です。ワークは、学校の今のアカウントでできることで進めます。</p>
     <p class="note"><span class="flag">実際の小テストのプリント（後で共有）</span></p>
   </article>
 
@@ -694,22 +700,34 @@ AIや自動化で効果が大きそうなものを3つ選んで、理由を一�
     <div class="en">Kamiyama Way</div>
     <div class="ja">第2部　神山まるごと高専のやり方（Google AI Pro for Education）</div>
   </div>
-  <p class="lead">神山まるごと高専では、Google AI Pro for Education を使っています。Gemini がドキュメント・スライド・スプレッドシート・Meet の画面の中（サイドパネル）に入っているので、別の画面にコピーして貼る手間がありません。学校のアカウントでも、県が止めていなければサイドパネルを使えます。まず出し方を確かめます。</p>
+  <p class="lead">神山まるごと高専では、Google AI Pro for Education を使っています。Gemini がドキュメント・スライド・スプレッドシート・Meet の画面の中（サイドパネル）に入っているので、別の画面にコピーして貼る手間がありません。一部は有償版（Google AI Pro for Education）の機能で、学校の今のアカウントでは使えません。有償版の機能には <span class="paid">有償版</span> の印をつけ、無料でできる代わりのやり方も添えています。</p>
+  <div class="tbl"><table class="plan">
+    <thead><tr><th>機能</th><th>学校の今のアカウント（無料）</th><th>有償版（AI Pro for Education）</th></tr></thead>
+    <tbody>
+      <tr><td>Gemini アプリ（チャット・Canvas）・Gemini Notebook</td><td class="ok">使える</td><td class="ok">使える</td></tr>
+      <tr><td>スキル・Workspace Studio</td><td>学校の設定しだい</td><td class="ok">使える</td></tr>
+      <tr><td>ドキュメント・スライド・スプレッドシート・Gmail のサイドパネル</td><td class="ng">使えない</td><td class="ok">使える</td></tr>
+      <tr><td>Meet の自動メモ・文字起こし・録画</td><td class="ng">使えない</td><td class="ok">使える</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">学校のアカウントで使えるかどうかは、県や学校の設定によって変わります。</p>
   <p class="note">進め方：K1 は画面で実演、K2・K3 は各自で読む、K4 は講師が説明、K5・K6 は時間があれば紹介します。</p>
 
   <article class="work" id="sidepanel">
-    <h3><span class="tag">Step</span><img class="ico" src="img/icons/gemini.svg" alt="">サイドパネルの出し方</h3>
+    <h3><span class="tag">Step</span><img class="ico" src="img/icons/gemini.svg" alt="">サイドパネルの出し方<span class="paid">有償版</span></h3>
+    <p class="free"><b>無料では</b>学校の今のアカウントでは、星のマークは出ません。講師の画面で、有償版でできることを見てください。</p>
     <p>ドキュメント・スプレッドシート・スライド・Gmail で、出し方は同じです。ここではスライドで説明します。</p>
     <div class="steps-img">
       <figure><img src="img/screens/sidepanel-btn.png" alt="スライドの編集画面。右上、共有ボタンの左にある星のマークを赤い丸で囲んでいる"><figcaption><b>1</b>　ファイルを開き、右上（「共有」の左）の星のマークを押す</figcaption></figure>
       <figure><img src="img/screens/sidepanel-panel.png" alt="画面の右側に Gemini のパネルが開き、下の入力欄に指示が入っている"><figcaption><b>2</b>　右側にパネルが開く。下の欄に指示を貼って送る</figcaption></figure>
       <figure><img src="img/screens/sidepanel-result.png" alt="パネルにスライドの案が出て、その下の「挿入」ボタンを赤い丸で囲んでいる"><figcaption><b>3</b>　案が出たら「挿入」を押すと、ファイルに入る。閉じるときは右上の ✕</figcaption></figure>
     </div>
-    <p class="note">画面はイメージです。実際の画面とは細かい所が違うことがあります。星のマークが出ないときは、学校の設定で止められている可能性があります。講師の画面を見てください。</p>
+    <p class="note">画面はイメージです。実際の画面とは細かい所が違うことがあります。</p>
   </article>
 
   <article class="work" id="k1">
-    <h3><span class="tag">K1 · デモ</span><img class="ico" src="img/icons/slides.png" alt="">スライド：構成を相談してから、サイドパネルで一気に作る</h3>
+    <h3><span class="tag">K1 · デモ</span><img class="ico" src="img/icons/slides.png" alt="">スライド：構成を相談してから、サイドパネルで一気に作る<span class="paid">有償版</span></h3>
+    <p class="free"><b>無料では</b>構成の相談（K-1）と、各スライドの見出し・本文づくりまでは Gemini アプリでできます。できた文を、スライドに貼って仕上げます。</p>
     <p>以前は、図形を作図ソフトで作って画像にし、スライドに貼って位置を直していました。今は、スライドの画面の中で頼むだけで、図形の入ったスライドができます。数学の立体図形のように、言葉だけでは伝わりにくいものほど効果があります。</p>
     <ol class="steps">
       <li><div>Gemini と授業のねらいと流れを詰める</div></li>
@@ -807,7 +825,8 @@ AIや自動化で効果が大きそうなものを3つ選んで、理由を一�
   </article>
 
   <article class="work" id="k2">
-    <h3><span class="tag">K2 · 読む</span><img class="ico" src="img/icons/meet.png" alt="">Meet：会議が終わると、全員に要約が届く</h3>
+    <h3><span class="tag">K2 · 読む</span><img class="ico" src="img/icons/meet.png" alt="">Meet：会議が終わると、全員に要約が届く<span class="paid">有償版</span></h3>
+    <p class="free"><b>無料では</b>手で取った会議のメモを Gemini アプリに貼り、「要約／決まったこと／次にやること（だれが・いつまでに）」に分けてもらうと、議事録のたたき台になります。</p>
     <p>文字起こしだけだと、発言を時間の順に並べた長い文章が残るだけです。だれかが読み直して、決まったことと次にやることをまとめる必要がありました。Meet の「自動メモ生成（Take notes for me）」は、会議の中身を次の4つに分けて Google ドキュメントにまとめます。</p>
     <div class="cards">
       <div class="card"><b>全体の要約</b><small>何を話し合ったか</small></div>
@@ -820,7 +839,8 @@ AIや自動化で効果が大きそうなものを3つ選んで、理由を一�
   </article>
 
   <article class="work" id="k3">
-    <h3><span class="tag">K3 · 読む</span><img class="ico" src="img/icons/sheets.png" alt="">スプレッドシート：メールと議事録を横断して、表にまとめる</h3>
+    <h3><span class="tag">K3 · 読む</span><img class="ico" src="img/icons/sheets.png" alt="">スプレッドシート：メールと議事録を横断して、表にまとめる<span class="paid">有償版</span></h3>
+    <p class="free"><b>無料では</b>Gemini アプリから Gmail を探して表にまとめる方法があります（Work 1 の 1-D と同じやり方）。できた表をスプレッドシートに貼ります。</p>
     <p>外部の企業と授業を作ると、目的・分刻みの当日の流れ・持ち物・役割が、何十通ものメールと会議の記録に散らばります。以前は、それぞれを開いて探し、コピーして表に貼る作業に何十分もかかっていました。今は空のスプレッドシートを開き、サイドパネルに一度頼むだけで表ができます。書き写すときの間違いも減ります。</p>
     <div class="prompt">
       <header><div><span class="id">K-3</span><span class="where">スプレッドシートのサイドパネルに貼る</span></div><button type="button">コピー</button></header>
