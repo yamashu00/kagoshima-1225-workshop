@@ -60,7 +60,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .bar-name{font-weight:900;text-decoration:none;font-size:15px;white-space:nowrap}
 .bar-name span{font-family:var(--f-display);font-weight:700;font-size:12px;letter-spacing:.1em;color:var(--sub);margin-left:6px}
 .bar-cur{flex:1;min-width:0;font-size:13px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bar-btn{font:700 14px var(--f-body);background:var(--ink);color:var(--paper);border:0;min-height:40px;padding:0 16px;cursor:pointer;letter-spacing:.08em;margin-left:auto}
+.bar-btn{font:700 14px var(--f-body);background:var(--ink);color:var(--paper);border:0;min-height:40px;padding:0 16px;cursor:pointer;letter-spacing:.08em}
+.bar-btn.ghost{background:transparent;color:var(--ink);outline:2px solid var(--line);outline-offset:-2px}
+.bar-actions{margin-left:auto;display:flex;gap:8px;flex:none}
+.drawer-head .bar-btn{margin-left:auto}
 .drawer{position:fixed;top:0;right:0;bottom:0;z-index:40;width:min(380px,88vw);background:var(--paper);border-left:2px solid var(--line);
   padding:calc(12px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) 18px;overflow-y:auto}
 .drawer-head{display:flex;align-items:center;justify-content:space-between;font-family:var(--f-display);font-weight:800;font-size:20px;padding-bottom:10px;border-bottom:4px solid var(--line);margin-bottom:6px}
@@ -126,7 +129,7 @@ th,td{border-bottom:1px solid var(--hair);padding:9px 10px;text-align:left;verti
 th{border-bottom:2px solid var(--line);font-weight:700;white-space:nowrap}
 td.t{font-family:var(--f-display);font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
 
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:12px 0}
 .card{border:2px solid var(--line);padding:12px 14px;min-width:0}
 .card b{display:block;font-size:15px}
 .card small{display:block;color:var(--sub);font-size:13px;line-height:1.6;margin-top:4px}
@@ -158,6 +161,35 @@ img.ico{width:22px;height:22px;vertical-align:-5px;margin-right:6px;flex:none}
 .flow-step .icons{display:flex;gap:6px;align-items:center;height:30px;margin:6px 0 2px}
 .flow-step .icons img,.flow-step .icons svg{width:28px;height:28px;background:#fff;border-radius:6px;padding:2px}
 .flow-step .icons img.hide{display:none}
+.lv{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;border:1.5px solid var(--line);padding:0 8px;margin-right:8px;vertical-align:2px;line-height:1.7}
+.lv.exp{background:var(--ink);color:var(--paper)}
+details.fold.l{border-color:var(--line)}
+details.fold.l[open] summary{border-bottom-color:var(--line)}
+details.fold.l > :not(summary){margin:12px 14px}
+details.fold.l > .prompt{margin:0}
+.break{background:var(--soft);border-left:6px solid var(--line);padding:18px 20px 12px;margin:40px 0 8px}
+.break-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.break-time{font-family:var(--f-display);font-weight:800;font-size:15px;letter-spacing:.06em}
+.break-title{font-weight:700;font-size:14px;color:var(--sub)}
+.break h4{border-left:0;padding-left:0;font-size:18px;font-weight:900;margin:10px 0 4px}
+.break > p{max-width:65ch;margin:6px 0}
+.flow-l{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:2px solid var(--line);margin:14px 0}
+.flow-l > div{padding:12px;border-right:2px solid var(--line);display:flex;align-items:center;gap:4px;min-width:0;font-size:14px}
+.flow-l > div:last-child{border-right:0}
+@media (max-width:640px){.flow-l{grid-template-columns:1fr 1fr}.flow-l > div:nth-child(2){border-right:0}.flow-l > div:nth-child(-n+2){border-bottom:2px solid var(--line)}}
+.picker{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px;align-items:center}
+.pick-group{flex-basis:100%;font-size:12px;font-weight:700;color:var(--sub);letter-spacing:.06em;margin-top:6px}
+.pick{font:500 14px var(--f-body);background:var(--paper);color:var(--ink);border:2px solid var(--line);padding:8px 14px;cursor:pointer;min-height:40px}
+.pick:hover{background:var(--soft)}
+.pick[aria-checked="true"]{background:var(--ink);color:var(--paper);font-weight:700}
+.pick-own{display:flex;flex-wrap:wrap;align-items:center;gap:8px;flex:1 1 320px;min-width:0}
+.pick-own label{font-size:14px;font-weight:700}
+.pick-own input{flex:1;min-width:0;font:15px var(--f-body);padding:8px 10px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
+.mine{border-left:4px solid var(--line);background:var(--soft);padding:8px 12px;margin:10px 0;max-width:65ch;font-size:15px}
+.mine b{display:inline-block;font-size:12px;letter-spacing:.06em;margin-right:10px;border:1.5px solid var(--line);padding:0 6px}
+a.link-card{text-decoration:none;display:grid;gap:6px;align-content:start}
+a.link-card:hover{background:var(--soft)}
+a.link-card .to{font-size:13px;font-weight:700;margin-top:4px}
 .example{border:2px dashed var(--inv-fg);padding:16px 18px 10px;margin:28px 0 18px}
 .ex-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:4px}
 .ex-label{font-family:var(--f-display);font-weight:800;font-size:13px;letter-spacing:.14em;background:var(--inv-fg);color:var(--inv-bg);padding:3px 12px}
@@ -207,7 +239,10 @@ footer{border-top:6px solid var(--line);margin-top:56px;padding-top:18px;font-si
   <div class="bar-in">
     <a class="bar-name" href="#top">鹿児島工業 AI研修 <span>2026.12.25</span></a>
     <span class="bar-cur" id="barCur"></span>
-    <button type="button" class="bar-btn" id="tocOpen" aria-controls="drawer" aria-expanded="false">目次</button>
+    <div class="bar-actions">
+      <button type="button" class="bar-btn ghost" id="themeBtn" aria-label="表示の明るさを切り替える">ダーク表示</button>
+      <button type="button" class="bar-btn" id="tocOpen" aria-controls="drawer" aria-expanded="false">目次</button>
+    </div>
   </div>
 </div>
 <nav class="drawer" id="drawer" aria-label="目次" hidden>
@@ -233,12 +268,15 @@ footer{border-top:6px solid var(--line);margin-top:56px;padding-top:18px;font-si
   <div class="toc-title">目次</div>
   <ol class="toc-list">
     <li><a href="#start"><b>00</b><span>はじめに：開けるかを確かめる</span></a></li>
-    <li><a href="#pm"><b>第1部</b><span>業務を減らして、時間を戻す（ワーク 1〜4）</span></a>
+    <li><a href="#pm"><b>第1部</b><span>業務を減らして、時間を戻す</span></a>
       <ol>
-        <li><a href="#w1"><b>ワーク 1</b><span>Gemini と Google Workspace をつなぐ</span></a></li>
-        <li><a href="#w2"><b>ワーク 2</b><span>表を、貯めて使える形に直す</span></a></li>
-        <li><a href="#w3"><b>ワーク 3</b><span>自分の業務を、スキルにする</span></a></li>
-        <li><a href="#w4"><b>ワーク 4</b><span>毎回同じ手順の作業を自動にする</span></a></li>
+        <li><a href="#intro"><b>実践紹介</b><span>今日の道具で、ここまでできる</span></a></li>
+        <li><a href="#choose"><b>Step 0</b><span>題材にする業務を選ぶ</span></a></li>
+        <li><a href="#w1"><b>Work 1</b><span>予定調整を、Gemini とカレンダーで</span></a></li>
+        <li><a href="#break1"><b>休憩</b><span>おまけ：資料から「解説ラジオ」</span></a></li>
+        <li><a href="#w2"><b>Work 2</b><span>業務の手順をスキルにする</span></a></li>
+        <li><a href="#break2"><b>休憩</b><span>おまけ：文章だけで「動く教材」</span></a></li>
+        <li><a href="#w3"><b>Work 3</b><span>集計を自動にする（Studio）</span></a></li>
       </ol></li>
     <li><a href="#kamiyama"><b>第2部</b><span>神山まるごと高専のやり方</span></a>
       <ol>
@@ -250,6 +288,13 @@ footer{border-top:6px solid var(--line);margin-top:56px;padding-top:18px;font-si
         <li><a href="#k5"><b>K5</b><span>プリント作成のワークフロー（時間があれば）</span></a></li>
         <li><a href="#k6"><b>K6</b><span>シラバスから授業カレンダーを作る（時間があれば）</span></a></li>
       </ol></li>
+    <li><a href="#future"><b>この先</b><span>AIエージェントと、先生の働き方</span></a>
+      <ol>
+        <li><a href="#agent"><b>F1</b><span>AIエージェントとは</span></a></li>
+        <li><a href="#ladder"><b>F2</b><span>任せる範囲は段階的に広がる</span></a></li>
+        <li><a href="#practice"><b>F3</b><span>神山での実践例</span></a></li>
+        <li><a href="#workstyle"><b>F4</b><span>先生の仕事はどう変わるか</span></a></li>
+      </ol></li>
     <li><a href="#end"><b>最後に</b><span>明日の一実践</span></a></li>
     <li><a href="#links"><b>リンク</b><span>今日使うリンク</span></a></li>
   </ol>
@@ -258,22 +303,30 @@ footer{border-top:6px solid var(--line);margin-top:56px;padding-top:18px;font-si
 <!-- ============ 00 ============ -->
 <section class="part" id="start">
   <div class="part-head">
-    <div class="when">00 · Before we start</div>
+    <div class="when">13:30 – 13:40 · Before we start</div>
     <div class="en">Check In</div>
     <div class="ja">はじめに：開けるかを確かめる</div>
   </div>
 
   <div class="tbl"><table>
-    <thead><tr><th>時間</th><th>内容</th><th>主に使うもの</th></tr></thead>
+    <thead><tr><th>時刻</th><th>内容</th><th>主に使うもの</th></tr></thead>
     <tbody>
-      <tr><td class="t">AM</td><td>午前の部</td><td><span class="flag">内容と時間</span></td></tr>
-      <tr><td class="t">—</td><td>昼食（手配済み）</td><td></td></tr>
-      <tr><td class="t">PM-1</td><td>アイスブレイク</td><td><span class="flag">Suno など</span></td></tr>
-      <tr><td class="t">PM-2</td><td>第1部　ワーク 1〜4</td><td>Gemini・Notebook・スキル・Workspace Studio</td></tr>
-      <tr><td class="t">PM-3</td><td>第2部　神山まるごと高専のやり方（デモ中心）</td><td>Google AI Pro</td></tr>
+      <tr><td class="t">9:00</td><td>午前の部（授業での AI 活用）</td><td></td></tr>
+      <tr><td class="t">12:30</td><td>昼食</td><td></td></tr>
+      <tr><td class="t">13:30</td><td>はじめに：開けるかの確認・ペアづくり（10分）</td><td>Gemini</td></tr>
+      <tr><td class="t">13:40</td><td>実践紹介：今日の道具で、ここまでできる（15分）</td><td>Google AI Pro ほか</td></tr>
+      <tr><td class="t">13:55</td><td>Step 0　題材にする業務を選ぶ（10分）</td><td>Gemini</td></tr>
+      <tr><td class="t">14:05</td><td>Work 1　予定調整（20分）</td><td>Gemini・カレンダー</td></tr>
+      <tr><td class="t">14:25</td><td>休憩＋おまけ「解説ラジオ」（10分）</td><td>Gemini Notebook</td></tr>
+      <tr><td class="t">14:35</td><td>Work 2　業務の手順をスキルにする（40分）</td><td>Gemini（スキル）</td></tr>
+      <tr><td class="t">15:15</td><td>休憩＋おまけ「動く教材」（10分）</td><td>Gemini（Canvas）</td></tr>
+      <tr><td class="t">15:25</td><td>Work 3　集計を自動にする（50分）</td><td>フォーム・シート・Workspace Studio</td></tr>
+      <tr><td class="t">16:15</td><td>第2部　録音くんの仕組み／この先：AIエージェント（20分）</td><td></td></tr>
+      <tr><td class="t">16:35</td><td>最後に：明日の一実践・アンケート（15分）</td><td></td></tr>
+      <tr><td class="t">16:50</td><td>予備（10分）</td><td></td></tr>
+      <tr><td class="t">17:00</td><td>終了</td><td></td></tr>
     </tbody>
   </table></div>
-  <p class="note"><span class="flag">開始・終了時刻と休憩の位置</span></p>
 
   <ol class="steps">
     <li><div>学校のアカウントで Gemini を開く<br><a class="btn-link" href="https://gemini.google.com" target="_blank" rel="noopener">Gemini を開く</a></div></li>
@@ -281,6 +334,13 @@ footer{border-top:6px solid var(--line);margin-top:56px;padding-top:18px;font-si
     <li><div>「カスタマイズ」→「連携サービス」に Google Workspace があるかを見る</div></li>
     <li><div>Google Workspace Studio が開くかを見る<br><a class="btn-link" href="https://studio.workspace.google.com" target="_blank" rel="noopener">Studio を開く</a><p class="note">開かない人は、ワーク 4 で講師の画面を見て、設計のメモを書きます。</p></div></li>
   </ol>
+  <h4>今日、通して大事にすること</h4>
+  <div class="cards">
+    <div class="card"><b>入れる前に、個人情報がないか見る</b><small>生徒の名前・成績・家庭の事情は入れない</small></div>
+    <div class="card"><b>数字と固有名詞は、AI を信じない</b><small>日付・金額・人名・型番は、必ず元の資料で確かめる</small></div>
+    <div class="card"><b>自動にする前に、やめられないか考える</b><small>いらない業務を自動にしても、時間は戻らない</small></div>
+  </div>
+  <p class="note">キーボードが苦手な方は、Gemini の入力欄のマイクを押すと、話した言葉がそのまま文字になります。</p>
   <h4>今日の約束</h4>
   <p>生徒の名前・連絡先・成績は入れません。練習用の架空のデータを使います。実際の業務で使うときは、学校の決まりに従ってください。</p>
   <h4>鹿児島県のハンドブックに書かれていること</h4>
@@ -298,146 +358,312 @@ footer{border-top:6px solid var(--line);margin-top:56px;padding-top:18px;font-si
 <!-- ============ PM ============ -->
 <section class="part" id="pm">
   <div class="part-head">
-    <div class="when">PM · Part 1</div>
+    <div class="when">13:40 – 16:15 · Part 1</div>
     <div class="en">Make Time</div>
     <div class="ja">第1部　業務を減らして、時間を戻す</div>
   </div>
-  <p class="lead">先に業務を減らし、戻った時間を授業と生徒に使います。4つのワークで、Gemini と Google Workspace を実際に操作します。</p>
+  <p class="lead">先に業務を減らし、戻った時間を授業と生徒に使います。自分の業務を1つ題材にして、手を動かしながら「改善の形」まで仕上げて帰ります。</p>
+  <div class="cards">
+    <div class="card"><b><span class="lv new">はじめての方</span></b><small>手順どおりに進めて、1つ完成させる</small></div>
+    <div class="card"><b><span class="lv exp">慣れている方</span></b><small>自分の業務で試す。隣のはじめての方を手伝う</small></div>
+  </div>
+
+  <article class="work" id="intro">
+    <h3><span class="tag">実践紹介 · 15分</span>今日の道具で、ここまでできる</h3>
+    <p>はじめに、山本がふだん神山まるごと高専でしていることを紹介します。どれも、このあとのワークで使う道具の組み合わせです。見たあとに、同じことを自分の業務で1つずつ試します。</p>
+    <div class="cards intro-cards">
+      <a class="card link-card" href="#k5"><b>授業準備：プリント・スライド・小テストを一式で</b><small>授業の設計が固まると、プリント・スライド・小テストまで同じ型で一度にできる流れにしています。小テストづくりは10〜15分かかっていたのが、ほぼ0分に。スライドの時間は半分以下に。</small><span class="to">→ Work 2「スキル」で試す</span></a>
+      <a class="card link-card" href="#k2"><b>会議と連絡：記録と情報集めを手放す</b><small>会議が終わると、要約が参加者全員に届く。外部の方とのメールと議事録から、日程・当日の流れを表にまとめてもらう。</small><span class="to">→ Work 1「予定調整」で試す</span></a>
+      <a class="card link-card" href="#k4"><b>面談の記録：録音ボタンだけで、チームの記録に</b><small>面談を録音すると、夜のうちに文字起こしが学生ごとの記録に入る。160人の学生を、担当だけでなくチームで支える。</small><span class="to">→ Work 3「集計の自動化」で試す</span></a>
+    </div>
+    <p class="note">それぞれの詳しい説明は、第2部（神山まるごと高専のやり方）にあります。カードを押すと移動します。</p>
+    <p class="note"><span class="flag">実際の小テストのプリント（後で共有）</span></p>
+  </article>
+
+  <article class="work" id="choose">
+    <h3><span class="tag">Step 0 · 10分</span>題材にする業務を、1つ選ぶ</h3>
+    <p>道具に触る前に、題材を決めます。「AIで何を足すか」ではなく、<b>「何を引けるか」</b>から考えます。自動にする前に、その業務をやめられないかを先に考えます。</p>
+    <div class="cards">
+      <div class="card"><b>やめる</b><small>だれも読んでいない報告、形だけの確認</small></div>
+      <div class="card"><b>減らす</b><small>毎回の集計、同じ内容の連絡を何度も書く</small></div>
+      <div class="card"><b>まとめる</b><small>あちこちのメール・表に散らばった情報</small></div>
+      <div class="card"><b>任せる</b><small>決まった手順の下書き・下読み・通知</small></div>
+    </div>
+    <p class="note">例：面談や補習の日程調整／アンケートの集計／検定・資格の申込の取りまとめ／行事の準備<br>工業の例：実習アンケートの集計／求人票の整理／実習レポートの下読み／実習室・機械の予約</p>
+    <div class="prompt">
+      <header><div><span class="id">0-A</span><span class="where">Gemini に貼る（業務の棚卸し）</span></div><button type="button">コピー</button></header>
+<pre>私は工業高校の教員です。私の1週間の業務を一緒に棚卸ししたいです。
+私に質問を1つずつしながら、くり返している業務を挙げてください。
+全部聞き終わったら、それぞれを「やめる／減らす／まとめる／任せる」に分けた表にし、
+AIや自動化で効果が大きそうなものを3つ選んで、理由を一言ずつ書いてください。</pre>
+    </div>
+    <p class="note">選んだ業務を、ワークシートかメモに1行で書いておきます。ワーク 2・3 で使います。</p>
+  </article>
 
   <article class="work" id="w1">
-    <h3><span class="tag">Work 1</span>Gemini と Google Workspace をつないで使う</h3>
+    <h3><span class="tag">Work 1 · 20分</span><img class="ico" src="img/icons/calendar.png" alt="">予定調整を、Gemini とカレンダーで</h3>
+    <p>面談・会議・補習の日程調整は、空き時間を探して、候補を書いて、案内を出して、入力する、のくり返しです。Gemini はカレンダーを見られるので、まとめて頼めます。</p>
+    <p class="mine"><b>山本の場合</b>外部の方との打ち合わせの日程や当日の流れは、メールと会議の記録から Gemini に表へまとめてもらっています（K3）。</p>
     <ol class="steps">
-      <li><div>Gemini で新しいチャットを開き、1-A を送る</div></li>
+      <li><div><span class="lv new">はじめての方</span>Gemini を開き、1-A で空き時間を聞く<br><a class="btn-link" href="https://gemini.google.com" target="_blank" rel="noopener"><img class="ico" src="img/icons/gemini.svg" alt="">Gemini を開く</a></div></li>
     </ol>
     <div class="prompt">
-      <header><div><span class="id">1-A</span><span class="where">Gemini に貼る（予定を聞く）</span></div><button type="button">コピー</button></header>
-<pre>Google カレンダーを見て、来週の月曜から金曜の15時30分から17時までに、私の予定が入っていない日を挙げてください。
+      <header><div><span class="id">1-A</span><span class="where">Gemini に貼る（空き時間を聞く）</span></div><button type="button">コピー</button></header>
+<pre>Google カレンダーを見て、来週の月曜から金曜の15時30分から17時までに、私の予定が入っていない時間を挙げてください。
 予定が入っている日は、その予定の名前と時刻も書いてください。
 カレンダーを見られないときは、推測せず「見られません」と答えてください。</pre>
     </div>
     <ol class="steps" start="2">
-      <li><div>同じチャットで 1-B を送り、Gmail から情報を集めてもらう</div></li>
+      <li><div>同じチャットで 1-B を送り、面談の候補と案内文を作ってもらう</div></li>
     </ol>
     <div class="prompt">
-      <header><div><span class="id">1-B</span><span class="where">同じチャットに貼る（メールを探す）</span></div><button type="button">コピー</button></header>
+      <header><div><span class="id">1-B</span><span class="where">同じチャットに貼る（候補と案内文）</span></div><button type="button">コピー</button></header>
+<pre>その空き時間から、30分の面談枠を5つ選んでください。
+その5つの枠から希望を選んでもらう、保護者向けの案内文の下書きを書いてください。
+・200字程度、ていねいな言葉で
+・生徒名は〔　〕のままにする
+・返信の締切は〔　〕のままにする</pre>
+    </div>
+    <ol class="steps" start="3">
+      <li><div>1-C で、カレンダーに練習の予定を入れてもらう。入ったのを確かめたら消す</div></li>
+    </ol>
+    <div class="prompt">
+      <header><div><span class="id">1-C</span><span class="where">同じチャットに貼る（予定を入れる）</span></div><button type="button">コピー</button></header>
+<pre>Google カレンダーに、次の予定を入れてください。
+日時：来週の〔水〕曜日の〔16時から16時30分〕
+題名：〔面談（練習）〕
+ほかの人は招待しないでください。入れる前に、日時と題名を私に見せて確かめてください。</pre>
+    </div>
+    <details class="fold l">
+      <summary><span class="lv exp">慣れている方</span>メールに散らばった締切を集める（1-D）</summary>
+      <div class="prompt">
+        <header><div><span class="id">1-D</span><span class="where">Gemini に貼る</span></div><button type="button">コピー</button></header>
 <pre>Gmail で、ここ1か月に届いた〔資格試験・検定〕に関するメールを探し、
 試験名／申込の締切／試験日／だれに何をする必要があるか、を表にまとめてください。
 メールに書かれていないことは「不明」と書き、推測しないでください。</pre>
-    </div>
-    <p class="note">〔 〕は「企業見学」「インターンシップ」「求人票」などに替えても試せます。</p>
+      </div>
+    </details>
+    <p class="note">カレンダーやメールを見られない人は、講師の画面を見ます。日付・時刻は AI を信じず、必ずカレンダーで確かめます。</p>
   </article>
+
+  <aside class="break" id="break1" aria-label="休憩">
+    <div class="break-head"><span class="break-time">14:25 – 14:35</span><span class="break-title">休憩　＋　見るだけのおまけ</span></div>
+    <h4>資料を入れるだけで、2人が話す「解説ラジオ」ができる</h4>
+    <p>Gemini Notebook に資料（PDF・Web ページ）を入れると、その内容を2人の話し手が対話で解説する音声を作れます。休憩中に、鹿児島県の「生成AI活用」ハンドブックを入れて作った音声を流します。長い通知や手引きも、通勤中に聞いて頭に入れられます。</p>
+    <p class="note">工業の例：検定・資格の公開資料（試験案内・過去問の解説など）を入れると、生徒が通学中に聞ける対策番組になります。</p>
+    <div class="prompt">
+      <header><div><span class="id">おまけ 1</span><span class="where">Gemini Notebook で「音声解説」を作るときの指示</span></div><button type="button">コピー</button></header>
+<pre>学校の先生が、通勤中に聞いて内容をつかめる解説にしてください。
+「先生が気をつけること」と「生徒に使わせるときに気をつけること」を分けて話してください。
+最後に「明日から守ること」を3つにまとめてください。</pre>
+    </div>
+    <a class="btn-link" href="https://notebook.google.com" target="_blank" rel="noopener"><img class="ico" src="img/icons/gemini.svg" alt="">Gemini Notebook を開く</a>
+    <p class="note"><span class="flag">音声は前日までに作っておく</span></p>
+  </aside>
 
   <article class="work" id="w2">
-    <h3><span class="tag">Work 2</span>表を、貯めて使える形に直す</h3>
-    <p>AIは、渡された表を正しいものとして読みます。セルの結合や、1つのマスに2つの情報が入った表を渡すと、もっともらしい間違いが返ります。デジタル庁の判定ツールで点検し、Gemini で直します。</p>
-    <ol class="steps">
-      <li><div>チェックのページを開き、「サンプル：二次元の時間割」を押して、点数と「できていない項目」を見る<br>
-        <a class="btn-link" href="https://kuas-1202b-table-checker.keisuke-e69.workers.dev/" target="_blank" rel="noopener">表の機械可読性チェック</a></div></li>
-      <li><div>学校でよく使う表のうち、同じ問題がありそうなものを隣の先生と挙げる<p class="note">例：実習の班割り表、実習室・工作機械の予約表、資格試験の受験者一覧</p></div></li>
-      <li><div>練習用の表のコピーを作り、Gemini に表を付けて 2-A を送る<br>
-        <a class="btn-link" href="https://docs.google.com/spreadsheets/d/1XmeqVzVQW0lEnkPNkBc74qR_UuwCS0VYrPmQUkDqqSw/copy" target="_blank" rel="noopener">練習用の表（時間割）のコピーを作る</a>
-        <p class="note"><span class="flag">工業向けの練習用の表（実習室の予約表など）に差し替えるか</span></p></div></li>
-    </ol>
-    <div class="prompt">
-      <header><div><span class="id">2-A</span><span class="where">表を付けて Gemini に貼る</span></div><button type="button">コピー</button></header>
-<pre>この表を、1行に1件ずつの表に直してください。
-・行の見出しと列の見出しに入っている情報（例：先生の名前、曜日、時限）は、それぞれ列にする
-・1つのセルに2つの情報が入っているとき（例：科目とクラス）は、列を分ける
-・空欄のセルも行として残し、「状態」の列に「空き」と書く
-・直す前と直した後で、件数が合っているかを最後に書く
-私が書いていない情報を足さないでください。</pre>
-    </div>
-    <ol class="steps" start="4">
-      <li><div>直した表を Gemini Notebook に入れ、「水曜3限に授業が入っていない先生を全員挙げて」と聞く。直す前の表で聞いたときと比べる<br>
-        <a class="btn-link" href="https://notebook.google.com" target="_blank" rel="noopener">Gemini Notebook を開く</a></div></li>
-    </ol>
-  </article>
+    <h3><span class="tag">Work 2 · 40分</span><img class="ico" src="img/icons/gemini.svg" alt="">業務の手順を、渡せる文書（スキル）にする</h3>
+    <p>その業務は、担当が明日替わっても回りますか。手順と、前提にしている知識が自分の頭の中にしかない業務を、文書にします。Gemini に登録すると、チャットで「@」から呼び出せる「スキル」になります。</p>
+    <p class="mine"><b>山本の場合</b>プリント・スライド・小テストの「型」を決めて AI に渡しているので、授業の設計が固まれば一式が同じ形でできます（K5）。</p>
+    <p class="note">これまでの「Gem」は「スキル」に置き換わっていきます。学校のアカウントでスキルの画面が出ない人は、文書を作るところまでで十分です。</p>
 
-  <article class="work" id="w3">
-    <h3><span class="tag">Work 3</span>自分の業務を、渡せる文書（スキル）にする</h3>
-    <p>スキルは、業務の「知っておくこと」と「手順」を書いた文書です。登録すると、チャットで「@」から呼び出せます。担当が替わっても業務が回るように、頭の中にある手順を書き出します。</p>
-    <h4>まず、会話からスキルにする</h4>
+    <h4><span class="lv new">はじめての方</span>まず、会話からスキルにする</h4>
     <div class="prompt">
-      <header><div><span class="id">3-A</span><span class="where">Gemini に貼る</span></div><button type="button">コピー</button></header>
+      <header><div><span class="id">2-A</span><span class="where">Gemini に貼る</span></div><button type="button">コピー</button></header>
+<pre>次のメモを、保護者向けの学年だより『今月の様子』の文章にして。
+- 2学期の期末考査が終わり、各教科で振り返りをした
+- 冬休みの課題と、生活のきまりを配った
+- 来月は、3年生の課題研究の発表会がある</pre>
+    </div>
+    <details class="fold l">
+      <summary>工業の例：学科だより『今月の実習』で試す（2-A'）</summary>
+      <div class="prompt">
+        <header><div><span class="id">2-A'</span><span class="where">Gemini に貼る（2-A の代わりに）</span></div><button type="button">コピー</button></header>
 <pre>次のメモを、保護者向けの学科だより『今月の実習』の文章にして。
 - 2年生の実習で、旋盤を使った段付き丸棒の加工が始まった
 - 安全講習を受けた生徒から、順に機械を使っている
 - 来月は、3年生の課題研究の中間発表がある</pre>
-    </div>
+      </div>
+    </details>
     <div class="prompt">
-      <header><div><span class="id">3-B</span><span class="where">同じチャットに貼る（直してもらう）</span></div><button type="button">コピー</button></header>
+      <header><div><span class="id">2-B</span><span class="where">同じチャットに貼る（直してもらう）</span></div><button type="button">コピー</button></header>
 <pre>200字以内にして、最後に来月の予定を1行入れて</pre>
     </div>
     <div class="prompt">
-      <header><div><span class="id">3-C</span><span class="where">同じチャットに貼る（スキルにする）</span></div><button type="button">コピー</button></header>
+      <header><div><span class="id">2-C</span><span class="where">同じチャットに貼る（スキルにする）</span></div><button type="button">コピー</button></header>
 <pre>今のやり取りのやり方を、次も同じようにできるスキルにして</pre>
     </div>
-    <h4>次に、自分の業務を書く（工業高校の題材）</h4>
-    <div class="cards">
-      <div class="card"><b>実習の安全指導</b><small>講習の順番、機械ごとの確認項目、ケガがあったときの連絡</small></div>
-      <div class="card"><b>資格試験・検定の申込</b><small>締切、受験料の集め方、申込の取りまとめ</small></div>
-      <div class="card"><b>企業見学・インターンシップ</b><small>依頼の時期、文書の形式、引率と事後の礼状</small></div>
-      <div class="card"><b>課題研究の進め方</b><small>テーマの決め方、中間・最終発表の準備、評価</small></div>
-      <div class="card"><b>工作機械・実習室の管理</b><small>予約、点検、消耗品の発注</small></div>
-      <div class="card"><b>白紙</b><small>上にない業務を自由に書く</small></div>
+    <p class="note">左のメニューの「カスタマイズ」→「スキル」で、増えていることを確かめます。</p>
+
+    <h4>自分の業務を、文書にする</h4>
+    <p>Step 0 で選んだ業務に近いものを押してください。下の 2-D の文が、その業務向けに変わります。近いものがなければ「自分で入力」に書きます。</p>
+    <div class="picker" id="skillPicker" role="radiogroup" aria-label="題材にする業務">
+      <div class="pick-group">一般</div>
+      <button type="button" class="pick" role="radio" data-key="kentei">検定・資格の申込と実施</button>
+      <button type="button" class="pick" role="radio" data-key="mendan">面談・保護者への連絡</button>
+      <button type="button" class="pick" role="radio" data-key="gyoji">行事の準備</button>
+      <button type="button" class="pick" role="radio" data-key="hikitsugi">新しい担当への引き継ぎ</button>
+      <div class="pick-group">工業の例</div>
+      <button type="button" class="pick" role="radio" data-key="shushoku">就職指導の年間の流れ</button>
+      <button type="button" class="pick" role="radio" data-key="anzen">実習の安全指導</button>
+      <button type="button" class="pick" role="radio" data-key="intern">企業見学・インターンシップ</button>
+      <button type="button" class="pick" role="radio" data-key="kadai">課題研究の進め方</button>
+      <button type="button" class="pick" role="radio" data-key="gino">ベテランの技能の伝承</button>
+      <button type="button" class="pick" role="radio" data-key="report">実習レポートの評価</button>
+      <div class="pick-group">自分の業務</div>
+      <div class="pick-own"><label for="skillOwn">自分で入力</label><input type="text" id="skillOwn" placeholder="例：部活動の遠征の手配"></div>
     </div>
     <div class="prompt">
-      <header><div><span class="id">3-D</span><span class="where">Gemini に貼る（聞き取りから文書を作る）</span></div><button type="button">コピー</button></header>
-<pre>私の学校の〔資格試験・検定の申込〕の業務を、新しく担当になった先生に渡せるスキルにしたいです。
+      <header><div><span class="id">2-D</span><span class="where">Gemini に貼る（聞き取りから文書を作る）</span></div><button type="button">コピー</button></header>
+<pre id="skillPrompt">私の学校の〔検定・資格の申込と実施〕の業務を、新しく担当になった先生に渡せるスキルの文書にしたいです。
+この業務では、特に〔申込の締切と流れ、受験料の集め方、当日の運営、欠席者への対応〕について聞いてください。
 次の見出しで文書を作るために、私に1つずつ質問してください。全部の質問が終わってから文書にしてください。
-役割／受け取る情報／知っておくこと（締切・確認してもらう人・決まり）／手順／出力の形／守るルール
-私が答えられなかった所は【未記載】のまま残してください。名前は書かず、役職名で書いてください。</pre>
+名前（英小文字とハイフン）／どんなときに使うか／手順／出力の形／具体例／なぜそうするのか
+私が答えられなかった所は【未記載】のまま残してください。人の名前は書かず、役職名で書いてください。</pre>
     </div>
     <ol class="steps">
-      <li><div>できた文書を、スキルの画面の「手動で作成」に貼って登録する</div></li>
-      <li><div>新しいチャットで「@」からスキルを選び、新任の先生のつもりで3つ聞く：<b>まず何をしますか？／完成の条件は？／いつもと違う場合はどうしますか？</b></div></li>
+      <li><div>できた文書を、スキルの画面の「手動で作成」に貼って登録する（画面が出ない人は、ドキュメントに保存）</div></li>
+      <li><div>新しいチャットで「@」からスキルを選び、新任の先生のつもりで3つ聞く：<b>まず何をしますか？／完成の条件は？／<span id="skillQ3">申込の締切を過ぎてから申し出た生徒がいたら、どうしますか？</span></b></div></li>
       <li><div>答えられなかった所は、担当の頭の中にしかない知識です。文書に書き足す</div></li>
     </ol>
+    <p class="note">生徒の安全や人に関わる判断は、スキルの中に必ず「担当者に相談する」を残します。</p>
   </article>
 
-  <article class="work" id="w4">
-    <h3><span class="tag">Work 4</span>毎回同じ手順の作業を自動にする</h3>
-    <p>フォームに実習報告書が出されるたびに、Gemini が下読みをして、自分の Google Chat に届く仕組みを Workspace Studio で作ります。評価と指導をするのは先生です。</p>
-    <div class="tbl"><table>
-      <thead><tr><th>きっかけ</th><th>処理</th><th>届け先</th></tr></thead>
-      <tbody><tr><td>フォームに実習報告書が出されたとき</td><td>報告書を読み、観点ごとに下読みを書く</td><td>先生の Chat</td></tr></tbody>
-    </table></div>
-    <ol class="steps">
-      <li><div>Google フォームを新しく作り、題を「実習報告書提出（練習）」にする。質問を3つ作る：<b>実習テーマ</b>（短文）／<b>報告書</b>（段落）／<b>安全上の気づき</b>（段落）<br>
-        <a class="btn-link" href="https://forms.new" target="_blank" rel="noopener">新しいフォームを作る</a></div></li>
-      <li><div>Workspace Studio を開き、4-A を最初の欄に貼ってフローを作ってもらう</div></li>
-    </ol>
-    <div class="prompt">
-      <header><div><span class="id">4-A</span><span class="where">Studio の最初の欄に貼る</span></div><button type="button">コピー</button></header>
-<pre>Google フォーム「実習報告書提出（練習）」に回答が送信されたら、回答の「実習テーマ」「報告書」「安全上の気づき」を使って Gemini に報告書の下読みをさせ、その結果を Google Chat で私に通知するフローを作ってください。</pre>
+  <aside class="break" id="break2" aria-label="休憩">
+    <div class="break-head"><span class="break-time">15:15 – 15:25</span><span class="break-title">休憩　＋　見るだけのおまけ</span></div>
+    <h4>文章で頼むだけで、「動く教材」ができる</h4>
+    <p>Gemini の「Canvas」を使うと、文章で頼むだけで、ブラウザで動く教材ができます。プログラミングの知識は要りません。授業で使えるクイズをその場で作る様子と、エンジンや半導体を3Dで動かせる見本を見せます。</p>
+    <a class="btn-link" href="https://k-ito-schoolagent.github.io/tech-demo/" target="_blank" rel="noopener">見本：エンジン・CVT・BJT・MOSFET の3D教材</a>
+    <details class="fold l">
+      <summary>その場で作るときの指示を見る</summary>
+      <div class="prompt">
+        <header><div><span class="id">おまけ 2</span><span class="where">Gemini の Canvas に貼る</span></div><button type="button">コピー</button></header>
+<pre>授業のはじめの5分で使う、ブラウザで動く復習クイズを作ってください。
+題材：〔前回の授業の内容をここに貼る〕
+・4択の問題を5問。1問ずつ表示し、答えると正解と短い解説が出る
+・最後に正解数と、間違えた問題の見直しポイントを表示する
+・大きな文字で、教室のスクリーンに映しても読める見た目
+・題材に書かれていないことは問題にしない</pre>
+      </div>
+    </details>
+    <details class="fold l">
+      <summary>工業の例：オームの法則のシミュレーターを作る</summary>
+      <div class="prompt">
+        <header><div><span class="id">おまけ 2'</span><span class="where">Gemini の Canvas に貼る</span></div><button type="button">コピー</button></header>
+<pre>工業高校〔電気科〕の〔電気基礎〕で使う、ブラウザで動く教材を作ってください。
+題材：〔オームの法則と合成抵抗〕
+・〔電圧と2つの抵抗の値〕をスライダーで変えると、〔回路図と電流の値〕がその場で変わる
+・〔直列と並列〕を切り替えられる
+・画面の下に、生徒が「動かす前に予想を書く欄」を置く
+・計算に使っている式と前提を、画面の端に小さく書く
+日本語で、高校1年生が読める言葉にしてください。</pre>
+      </div>
+    </details>
+  </aside>
+
+  <article class="work" id="w3">
+    <h3><span class="tag">Work 3 · 50分</span>集計を自動にする（Workspace Studio）</h3>
+    <p>今日の山場です。フォームに回答が届くたびに、Gemini が要約し、スプレッドシートに1行ずつ貯め、自分の Chat に知らせる仕組みを作ります。一度作れば、あとは何もしなくても回ります。</p>
+    <p class="mine"><b>山本の場合</b>面談の録音を、毎晩自動で文字起こしして、学生ごとの記録に足す仕組みを作りました（K4）。</p>
+    <div class="flow-l" role="list">
+      <div role="listitem"><img class="ico" src="img/icons/forms.png" alt=""><b>フォームに回答</b></div>
+      <div role="listitem"><img class="ico" src="img/icons/gemini.svg" alt=""><b>Gemini が要約</b></div>
+      <div role="listitem"><img class="ico" src="img/icons/sheets.png" alt=""><b>シートに1行追加</b></div>
+      <div role="listitem"><img class="ico" src="img/icons/chat.png" alt=""><b>Chat に通知</b></div>
     </div>
-    <ol class="steps" start="3">
-      <li><div>できたフローの「Gemini に相談」の指示を 4-B に差し替える。《 》の所は「＋変数」からフォームの回答を入れる</div></li>
+
+    <h4><span class="lv new">はじめての方</span>練習用の「面談の希望調査」で作る</h4>
+    <ol class="steps">
+      <li><div>Google フォームを新しく作り、題を「面談の希望調査（練習）」にする。質問を4つ作る：<b>クラス</b>（短文）／<b>希望の日時</b>（段落）／<b>相談したいこと</b>（段落）／<b>連絡事項</b>（段落）<br>
+        <a class="btn-link" href="https://forms.new" target="_blank" rel="noopener"><img class="ico" src="img/icons/forms.png" alt="">新しいフォームを作る</a>
+        <p class="note">練習なので、名前は聞きません。質問の名前は、このとおりにします（あとでフローが使います）。</p></div></li>
+      <li><div>フォームの「回答」タブで「スプレッドシートにリンク」を押し、新しいシートを作る。名前は「面談の希望調査 集計（練習）」</div></li>
+      <li><div>Workspace Studio を開き、3-A を最初の欄に貼ってフローを作ってもらう<br>
+        <a class="btn-link" href="https://studio.workspace.google.com" target="_blank" rel="noopener">Workspace Studio を開く</a></div></li>
     </ol>
     <div class="prompt">
-      <header><div><span class="id">4-B</span><span class="where">「Gemini に相談」の指示に貼る</span></div><button type="button">コピー</button></header>
-<pre>役割: あなたは工業高校の実習の指導補助者です。最終的な評価と指導は教員が行います。
-材料:
-【実習テーマ】《「実習テーマ」の回答》
-【報告書】《「報告書」の回答》
-【安全上の気づき】《「安全上の気づき」の回答》
-観点:
-1. 目的・方法・結果・考察がそろっているか
-2. 結果に、数値と単位が書かれているか
-3. 考察が、結果の事実から離れていないか（理由と根拠があるか）
-4. 安全上の気づきが具体的か（いつ・どこで・何が危なかったか）
-出力の形:
-冒頭に1行「この下読みは AI によるものです。先生が確認してから返します。」
-1. 観点ごとに「できている点」「直すと良くなる点」
-2. 最優先で直す1点
-3. 安全面で先生が確認すべき点（あれば）
-してほしくないこと: 全文を書き直さない。点数を付けない。</pre>
+      <header><div><span class="id">3-A</span><span class="where">Studio の最初の欄に貼る</span></div><button type="button">コピー</button></header>
+<pre>Google フォーム「面談の希望調査（練習）」に回答が送信されたら、回答の「クラス」「希望の日時」「相談したいこと」「連絡事項」を Gemini で要約し、その結果をスプレッドシート「面談の希望調査 集計（練習）」に1行追加し、Google Chat で私に通知するフローを作ってください。</pre>
     </div>
     <ol class="steps" start="4">
-      <li><div>自分でフォームに練習用の報告書を送り、「テスト実行」で Chat に届くかを確かめる</div></li>
+      <li><div>できたフローの「Gemini に相談」の指示を 3-B に差し替える。《 》の所は「＋変数」からフォームの回答を入れる</div></li>
+    </ol>
+    <div class="prompt">
+      <header><div><span class="id">3-B</span><span class="where">「Gemini に相談」の指示に貼る</span></div><button type="button">コピー</button></header>
+<pre>役割: あなたは学校の面談の日程調整を手伝う補助者です。判断と対応は教員が行います。
+材料:
+【クラス】《「クラス」の回答》
+【希望の日時】《「希望の日時」の回答》
+【相談したいこと】《「相談したいこと」の回答》
+【連絡事項】《「連絡事項」の回答》
+出力（この順に、1行ずつ）:
+要約: 40字以内
+相談の種類: 進路／学習／生活・健康／その他 のどれか
+第1希望: 日付と時刻だけ
+急ぎの確認: 「要確認」か「なし」。要確認のときは理由を一言
+してほしくないこと: 書かれていないことを足さない。人の名前を書かない。</pre>
+    </div>
+    <ol class="steps" start="5">
+      <li><div>「シートに行を追加」のステップで、列に「回答日時」「クラス」と、Gemini の結果を入れる</div></li>
+      <li><div>フォームに練習の回答を送る（下の3件から1つ以上）。「テスト実行」で、シートと Chat に届くかを確かめる</div></li>
+    </ol>
+    <details class="fold l">
+      <summary>練習用の回答（3件・架空）を見る</summary>
+      <div class="tbl"><table>
+        <thead><tr><th>クラス</th><th>希望の日時</th><th>相談したいこと</th><th>連絡事項</th></tr></thead>
+        <tbody>
+          <tr><td>2年A組</td><td>1月14日（水）16時／1月15日（木）16時30分</td><td>卒業後に就職するか進学するか迷っている</td><td>特になし</td></tr>
+          <tr><td>1年B組</td><td>1月16日（金）15時30分</td><td>最近、朝起きられず遅刻が続いている</td><td>電話での面談もできれば希望します</td></tr>
+          <tr><td>2年C組</td><td>1月13日（火）17時</td><td>資格試験の勉強の進め方を相談したい</td><td>部活動のあとなので、遅めの時間を希望します</td></tr>
+        </tbody>
+      </table></div>
+    </details>
+    <details class="fold l">
+      <summary>工業の例：「実習アンケート」で作る場合</summary>
+      <p>フォームの題を「実習アンケート（練習）」、質問を <b>実習名</b>／<b>できたこと</b>／<b>困ったこと</b>／<b>安全で気になったこと</b> にして、同じ手順で作ります。3-A の名前と、3-B の材料・出力を次のように置き換えます。</p>
+      <div class="prompt">
+        <header><div><span class="id">3-B'</span><span class="where">「Gemini に相談」の指示に貼る（実習アンケート版）</span></div><button type="button">コピー</button></header>
+<pre>役割: あなたは工業高校の実習担当の補助者です。判断と対応は教員が行います。
+材料:
+【実習名】《「実習名」の回答》
+【できたこと】《「できたこと」の回答》
+【困ったこと】《「困ったこと」の回答》
+【安全で気になったこと】《「安全で気になったこと」の回答》
+出力（この順に、1行ずつ）:
+要約: 40字以内
+困りごとの種類: 操作／理解／道具・設備／その他 のどれか
+安全の確認: 「要確認」か「なし」。要確認のときは理由を一言
+してほしくないこと: 書かれていないことを足さない。人の名前を書かない。</pre>
+      </div>
+      <div class="tbl"><table>
+        <thead><tr><th>実習名</th><th>できたこと</th><th>困ったこと</th><th>安全で気になったこと</th></tr></thead>
+        <tbody>
+          <tr><td>旋盤</td><td>段付き加工の寸法を図面どおりに出せた</td><td>仕上げ面が粗くなった。送りの速さがわからない</td><td>切りくずを手で払いそうになった</td></tr>
+          <tr><td>電気工事</td><td>VVFケーブルの接続が前より早くできた</td><td>リングスリーブの圧着マークを間違えた</td><td>特になし</td></tr>
+          <tr><td>溶接</td><td>ビードが前よりまっすぐになった</td><td>アークが途中で切れてしまう</td><td>遮光面を外すのが早かった</td></tr>
+        </tbody>
+      </table></div>
+    </details>
+    <ol class="steps" start="7">
+      <li><div>シートに貯まった要約を見て、どの面談から先に入れるかを、隣の先生と話す</div></li>
       <li><div>練習だけの人は、フローをオンにしないで閉じる</div></li>
     </ol>
-    <p class="note">事務の仕事なら「申請のフォーム → 内容の点検 → 担当に通知」に置き換えられます。</p>
+
+    <h4><span class="lv exp">慣れている方</span>自分の業務のフォームで作る</h4>
+    <p>同じ形（フォーム → 要約 → シート → 通知）で、自分の業務に置き換えます。</p>
+    <div class="cards">
+      <div class="card"><b>行事のアンケート</b><small>感想を集め、要約と改善点を一覧に</small></div>
+      <div class="card"><b>工業の例：実習室・機械の予約</b><small>予約を貯め、重なりや点検日を通知</small></div>
+      <div class="card"><b>検定の申込の取りまとめ</b><small>申込内容を貯め、記入もれを通知</small></div>
+      <div class="card"><b>実習レポートの提出</b><small>観点ごとの下読みを貯め、先生が確かめて返す</small></div>
+      <div class="card"><b>事務の申請</b><small>申請フォーム → 内容の点検 → 担当に通知</small></div>
+    </div>
+    <details class="fold l">
+      <summary>発展：シートを「貯めて使える形」にしておく</summary>
+      <p>AI は、渡された表を正しいものとして読みます。セルの結合や、1つのマスに2つの情報が入った表は、もっともらしい間違いのもとになります。1行に1件ずつ、列の名前をそろえて貯めておくと、あとで集計や AI に渡すときに困りません。表の形は、デジタル庁の判定ツールで点検できます。</p>
+      <a class="btn-link" href="https://kuas-1202b-table-checker.keisuke-e69.workers.dev/" target="_blank" rel="noopener">表の機械可読性チェック</a>
+    </details>
+    <p class="note">Studio が開かない人は、講師の画面を見て、自分の業務のフローを「きっかけ → 処理 → 届け先」の3つでメモします。</p>
   </article>
 </section>
 
@@ -448,7 +674,7 @@ footer{border-top:6px solid var(--line);margin-top:56px;padding-top:18px;font-si
 <div class="wrap">
 <section class="part">
   <div class="part-head">
-    <div class="when">PM · Part 2 · From Kamiyama</div>
+    <div class="when">16:15 – 16:30 · Part 2 · From Kamiyama</div>
     <div class="en">Kamiyama Way</div>
     <div class="ja">第2部　神山まるごと高専のやり方（Google AI Pro for Education）</div>
   </div>
@@ -634,7 +860,7 @@ footer{border-top:6px solid var(--line);margin-top:56px;padding-top:18px;font-si
       <li><div><b>録音する（Webページ）</b><br>GitHub Pages に置いた1枚のWebページで録音します。区分（面談／継続支援）、学生、担当スタッフを選んで録音ボタンを押すだけです。ログインは、学校のメールアドレスに届く確認用のコードで行います。
         <p class="note">録音は、ブラウザの中で話し声向けの軽いMP3（モノラル・32kbps）に変換してから送ります。1時間の面談でも約14MBです。送信に失敗しても、録音は端末の中に残り、あとからダウンロードできます。</p></div></li>
       <li><div><b>保存する（Google Apps Script → Drive・スプレッドシート）</b><br>Google Apps Script が音声を受け取り、Drive のフォルダに保存して、スプレッドシートの「履歴」に1行足します。最初の状態は「未処理」です。
-        <p class="note">ファイル名は「区分_学籍番号_日付_担当」の形に決めています（例：学生面談_0000_261225_担当名）。あとの処理は、このファイル名だけを手がかりに、だれの・いつの・どの面談かを判断します。第1部ワーク2の「データの持ち方」と同じ考え方です。</p></div></li>
+        <p class="note">ファイル名は「区分_学籍番号_日付_担当」の形に決めています（例：学生面談_0000_261225_担当名）。あとの処理は、このファイル名だけを手がかりに、だれの・いつの・どの面談かを判断します。第1部 Work 3 の「シートを貯めて使える形に」と同じ考え方です。</p></div></li>
       <li><div><b>夜に文字起こしする（Gemini API）</b><br>毎晩23時に自動で動き、「未処理」の録音を Gemini API（2.5 Flash）で文字起こしします。録音の冒頭でそれぞれが名乗るので、スタッフと学生の発言を分けて書き起こせます。
         <p class="note">「[不明]」ばかり、同じ行の繰り返しなど、崩れた結果を自動で見分け、上位のモデル（2.5 Pro）でやり直します。モデルの提供が終わったときは、同じ系統の新しいモデルを自動で探します。</p></div></li>
       <li><div><b>学生ごとの記録に追記する（Google ドキュメント）</b><br>学生1人につき1つのドキュメントがあり、「日付｜区分｜担当」の見出しで文字起こしを足していきます。権限のあるスタッフは、過去の面談を時系列で読めます。</div></li>
@@ -680,7 +906,7 @@ footer{border-top:6px solid var(--line);margin-top:56px;padding-top:18px;font-si
 
   <article class="work" id="k5">
     <h3><span class="tag">K5 · 時間があれば</span><img class="ico" src="img/icons/docs.png" alt="">プリント作成：型を決めて、AIに毎回同じ形で作らせる</h3>
-    <p>授業のたびにプリントを一から作ると、形がばらばらになり時間もかかります。神山まるごと高専では、プリントの「型」を先に決めておき、授業の設計が固まったらAIに一式で作らせています。第1部ワーク3のスキルと同じ考え方です。</p>
+    <p>授業のたびにプリントを一から作ると、形がばらばらになり時間もかかります。小テストも、以前は1回10〜15分かけて作っていました。神山まるごと高専では、プリントの「型」を先に決めておき、授業の設計が固まったらAIに一式で作らせています。第1部 Work 2 のスキルと同じ考え方です。</p>
     <ol class="steps">
       <li><div><b>授業の全体設計をAIと詰める</b><br>ねらい・流れ・時間配分を相談して決める。ここでは、まだプリントを作らせない</div></li>
       <li><div><b>設計が固まったら、3つを一式で作る</b>
@@ -690,6 +916,7 @@ footer{border-top:6px solid var(--line);margin-top:56px;padding-top:18px;font-si
           <div class="card"><b>スライドのプロンプト</b><small>1枚ずつ指示を書いた、スライド生成用の文</small></div>
         </div></div></li>
       <li><div><b>型をそろえる</b><br>ワークシートには毎回「気づき・発見・疑問・要望」の欄を入れる。小テストは問題と解答を別ファイルにし、数式も崩れない PDF にして2ページに収める</div></li>
+      <li><div><b>小テストも同じ流れで作る</b><br>授業プリント・スライドと同時に、その回の内容から小テストもできるようにしている。作る手間は、ほぼ0分になった</div></li>
       <li><div><b>人が確かめてから配る</b><br>問題・解答・数値は、必ず自分で解いて確かめる</div></li>
     </ol>
     <div class="prompt">
@@ -726,18 +953,93 @@ footer{border-top:6px solid var(--line);margin-top:56px;padding-top:18px;font-si
 </div>
 
 <div class="wrap">
+<section class="part" id="future">
+  <div class="part-head">
+    <div class="when">16:30 – 16:35 · Next</div>
+    <div class="en">What's Next</div>
+    <div class="ja">この先：AIエージェントと、先生の働き方</div>
+  </div>
+  <p class="lead">今日のワークは、AIに任せる範囲を少しずつ広げる順番になっていました。その先にあるのが「AIエージェント」です。今日すぐ使うものではありませんが、これから仕事の進め方がどう変わるかを紹介して終わります。</p>
+
+  <article class="work" id="agent">
+    <h3><span class="tag">F1 · 説明</span>AIエージェントとは</h3>
+    <p>チャットのAIは、聞かれたことに1回ずつ答えます。AIエージェントは、<b>目的</b>を渡すと、やり方を自分で考え、道具を使い、結果を確かめて直す、までを繰り返します。</p>
+    <div class="cards">
+      <div class="card"><b>1　計画する</b><small>目的を、いくつかの手順に分ける</small></div>
+      <div class="card"><b>2　道具を使う</b><small>ファイルを読む、調べる、表や文書を作る、プログラムを動かす</small></div>
+      <div class="card"><b>3　確かめる</b><small>できたものが目的に合っているかを見る</small></div>
+      <div class="card"><b>4　直す</b><small>合っていなければ、やり方を変えてもう一度</small></div>
+    </div>
+    <p>人がすることは、<b>目的と範囲を決めること</b>、途中で<b>判断すること</b>、最後に<b>確かめること</b>です。</p>
+  </article>
+
+  <article class="work" id="ladder">
+    <h3><span class="tag">F2 · 説明</span>AIに任せる範囲は、段階的に広がる</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>段階</th><th>道具</th><th>任せること</th><th>今日の位置</th></tr></thead>
+      <tbody>
+        <tr><td class="t">1</td><td><img class="ico" src="img/icons/gemini.svg" alt="">Gemini のチャット</td><td>その場の質問・下書き</td><td>ワーク 1</td></tr>
+        <tr><td class="t">2</td><td><img class="ico" src="img/icons/gemini.svg" alt="">スキル</td><td>決まった手順と、知っておくこと</td><td>ワーク 2・3</td></tr>
+        <tr><td class="t">3</td><td>Workspace Studio</td><td>「フォームが届いたら」など、毎回同じ流れ</td><td>ワーク 4</td></tr>
+        <tr><td class="t">4</td><td>AIエージェント（Gemini のエージェント機能など）</td><td>いくつもの手順を、目的ごと任せる</td><td>この先（学校のアカウントでは、まだ使えないものもある）</td></tr>
+        <tr><td class="t">5</td><td>開発用のAIエージェント（Google Antigravity など）</td><td>プログラムを書かせて、道具や仕組みそのものを作る</td><td>この先（興味がある人向け）</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">1〜3 は、明日から学校のアカウントで試せます。4・5 は、使う前に県や学校の決まりを確かめてください。</p>
+  </article>
+
+  <article class="work" id="practice">
+    <h3><span class="tag">F3 · 実践例</span>神山まるごと高専で、AIエージェントと作っているもの</h3>
+    <p>山本は、開発用のAIエージェント（Google Antigravity）に目的を伝えて、校内の道具や授業の準備物を半自動で作っています。</p>
+    <div class="cards">
+      <div class="card"><b>この研修ページ</b><small>研修資料のPDFを読んでまとめる、録音くんのプログラムから仕組みを説明する、架空の名簿で画面を撮る、県のハンドブックを調べる、個人情報が残っていないかを確かめて公開する。ここまでをエージェントが進め、人は方針と確認を担当した</small></div>
+      <div class="card"><b>面談録音ツール「録音くん」</b><small>画面・保存・夜の文字起こしの仕組みを、エージェントと作って直してきた。長い面談で保存が止まる不具合も、原因を一緒に突き止めて直した</small></div>
+      <div class="card"><b>授業ふりかえり音声アプリ</b><small>録音くんの仕組みを使い回して、学生向けに作り直した</small></div>
+      <div class="card"><b>小テスト・プリント</b><small>型を決めておき、問題と解答を書かせ、数式の崩れないPDFまで一気に作る</small></div>
+    </div>
+  </article>
+
+  <article class="work" id="workstyle">
+    <h3><span class="tag">F4 · メッセージ</span>先生の仕事は、どう変わるか</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>これまで</th><th>これから</th></tr></thead>
+      <tbody>
+        <tr><td>自分で手を動かして作る</td><td>目的を決めて任せ、できたものを確かめる</td></tr>
+        <tr><td>手順は担当の頭の中にある</td><td>手順をスキルにして、学校に残す</td></tr>
+        <tr><td>毎回同じ作業をくり返す</td><td>決まった流れは自動にする</td></tr>
+        <tr><td>事務作業に時間をとられる</td><td>生まれた時間を、生徒と向き合うことに使う</td></tr>
+      </tbody>
+    </table></div>
+    <p class="quote">AIで生まれた時間を、<br>生徒と向き合う時間に。</p>
+    <h4>明日からのヒント</h4>
+    <ol class="steps">
+      <li><div>毎週くり返している業務を1つ選び、手順を書き出す（ワーク 3 のスキルにする）</div></li>
+      <li><div>そのうち「毎回同じ流れ」の部分を、Workspace Studio で自動にする（ワーク 4）</div></li>
+      <li><div>うまくいったスキルやフローを、同じ学科・分掌の先生に渡す</div></li>
+    </ol>
+    <h4>参考</h4>
+    <div>
+      <a class="btn-link" href="https://school-agent-inc.github.io/gemini-skill-kenshu-app/" target="_blank" rel="noopener">Gemini スキル研修ナビ</a>
+      <a class="btn-link" href="https://edu.google.com/intl/ALL_us/ai/gemini-for-education/" target="_blank" rel="noopener"><img class="ico" src="img/icons/gemini.svg" alt="">Gemini for Education（Google）</a>
+      <a class="btn-link" href="https://antigravity.google/" target="_blank" rel="noopener">Google Antigravity</a>
+      <a class="btn-link" href="http://www.pref.kagoshima.jp/kyoiku-bunka/school/edu_infotec/jyoho/documents/4958_20260416093919-1.pdf" target="_blank" rel="noopener">かごしま「生成AI活用」ハンドブック</a>
+    </div>
+  </article>
+</section>
+
 <section class="part" id="end">
   <div class="part-head">
-    <div class="when">End</div>
+    <div class="when">16:35 – 16:50 · End</div>
     <div class="en">Tomorrow</div>
     <div class="ja">最後に：明日の一実践</div>
   </div>
   <ol class="steps">
-    <li><div>明日することを、自分で一つ選ぶ（小さなことで構いません）</div></li>
-    <li><div>隣の先生に、一言で伝える</div></li>
+    <li><div>明日することを、自分で一つ選ぶ（小さなことで構いません。言わなくても大丈夫です）</div></li>
+    <li><div>選んだ人は、隣の先生に一言で伝える</div></li>
+    <li><div>アンケートに、この場で答える（スクリーンの QR コードから）</div></li>
   </ol>
-  <p class="note">例：作ったスキルを同じ学科の先生に渡す／実習報告書のフローを1週間動かして、届いた内容を確かめる／Canvas で作った教材を授業で1回使う</p>
-  <p class="note"><span class="flag">アンケートの有無と QR コード</span></p>
+  <p class="note">例：作ったスキルを同じ学科の先生に渡す／面談の希望調査のフローを1週間動かしてみる／面談の日程調整を Gemini に頼んでみる</p>
+  <p class="note"><span class="flag">アンケートの QR コード</span></p>
 </section>
 
 <section class="part" id="links">
@@ -760,12 +1062,69 @@ footer{border-top:6px solid var(--line);margin-top:56px;padding-top:18px;font-si
 </section>
 
 <footer>
-  <div>ワーク 2〜4 の流れ・表のチェックページ・練習用の表は、スクールエージェント株式会社の研修B「ICT・AIを用いた業務改善」（2026年12月2日）をもとにしています。</div>
+  <div>表のチェックページと、ワークの一部の流れは、スクールエージェント株式会社の研修B「ICT・AIを用いた業務改善」（2026年12月2日）をもとにしています。</div>
   <div>山本 周　神山まるごと高専</div>
 </footer>
 </div>
 
 <script>
+(function(){
+  var data={
+    kentei:['検定・資格の申込と実施','申込の締切と流れ、受験料の集め方、当日の運営、欠席者への対応','申込の締切を過ぎてから申し出た生徒がいたら、どうしますか？'],
+    mendan:['面談・保護者への連絡','日程の決め方、案内の出し方、記録の残し方、ほかの先生への共有','保護者と日程がどうしても合わないときは、どうしますか？'],
+    gyoji:['行事の準備','いつ・だれが・何を準備するか、当日の流れ、天候が悪いときの対応','雨で予定どおりにできないときは、どうしますか？'],
+    hikitsugi:['新しい担当への引き継ぎ','年間の流れ、よくある質問、困ったときの相談先','前の担当者に連絡がつかないときは、どうしますか？'],
+    shushoku:['就職指導の年間の流れ','求人票の受付、校内選考、面接練習、応募書類の確認','内定のあとで辞退したいと言われたら、どうしますか？'],
+    anzen:['実習の安全指導','安全講習の順番、機械ごとの確認項目、ケガやヒヤリハットがあったときの連絡','安全講習を休んだ生徒が実習に来たら、どうしますか？'],
+    intern:['企業見学・インターンシップ','依頼の時期と文書、引率、事前・事後の指導、お礼状','当日、生徒が体調を崩したら、どうしますか？'],
+    kadai:['課題研究の進め方','テーマの見つけ方、進み具合の確かめ方、中間・最終発表、評価','テーマがなかなか決まらない生徒がいたら、どうしますか？'],
+    gino:['ベテランの技能の伝承','作業の手順、判断の目安（音・色・手ざわり）、よくある失敗','いつもと違う音や手ごたえがしたら、どうしますか？'],
+    report:['実習レポートの評価','評価の観点、よくある直しどころ、返し方','提出が遅れた生徒のレポートは、どう扱いますか？']
+  };
+  var pre=document.getElementById('skillPrompt'), q3=document.getElementById('skillQ3'), own=document.getElementById('skillOwn');
+  var picks=[].slice.call(document.querySelectorAll('#skillPicker .pick'));
+  if(!pre) return;
+  function render(name,hint,q){
+    pre.textContent='私の学校の〔'+name+'〕の業務を、新しく担当になった先生に渡せるスキルの文書にしたいです。\n'
+      +(hint?'この業務では、特に〔'+hint+'〕について聞いてください。\n':'')
+      +'次の見出しで文書を作るために、私に1つずつ質問してください。全部の質問が終わってから文書にしてください。\n'
+      +'名前（英小文字とハイフン）／どんなときに使うか／手順／出力の形／具体例／なぜそうするのか\n'
+      +'私が答えられなかった所は【未記載】のまま残してください。人の名前は書かず、役職名で書いてください。';
+    if(q3) q3.textContent=q;
+  }
+  function select(key){
+    picks.forEach(function(b){b.setAttribute('aria-checked', b.dataset.key===key?'true':'false')});
+    var d=data[key]; if(d) render(d[0],d[1],d[2]);
+  }
+  picks.forEach(function(b){ b.addEventListener('click',function(){ if(own) own.value=''; select(b.dataset.key); }); });
+  if(own) own.addEventListener('input',function(){
+    var v=own.value.trim();
+    if(!v){ select('kentei'); return; }
+    picks.forEach(function(b){b.setAttribute('aria-checked','false')});
+    render(v,'',  'いつもと違うことが起きたら、どうしますか？');
+  });
+  select('kentei');
+})();
+</script>
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById('themeBtn'), KEY='kagoshima-theme';
+  function isDark(){
+    var v=root.getAttribute('data-theme');
+    if(v) return v==='dark';
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+  function label(){ if(btn) btn.textContent = isDark() ? 'ライト表示' : 'ダーク表示'; }
+  try{ var saved=localStorage.getItem(KEY); if(saved==='dark'||saved==='light') root.setAttribute('data-theme',saved); }catch(e){}
+  label();
+  if(btn) btn.addEventListener('click',function(){
+    var next=isDark()?'light':'dark';
+    root.setAttribute('data-theme',next);
+    try{ localStorage.setItem(KEY,next); }catch(e){}
+    label();
+  });
+  if(window.matchMedia){ try{ window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',label); }catch(e){} }
+})();
 (function(){
   var toc=document.querySelector('#toc .toc-list'), body=document.getElementById('drawerBody'),
       drawer=document.getElementById('drawer'), scrim=document.getElementById('scrim'),
