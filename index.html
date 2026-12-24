@@ -619,7 +619,7 @@ footer{border-top:6px solid var(--line);margin-top:56px;padding-top:18px;font-si
 
     <h4>画面のイメージ（名前・番号はすべて架空）</h4>
     <div class="shots">
-      <figure><img src="img/screens/rokuon-login.png" alt="ログイン画面。メールアドレスと6桁の認証コードを入れる"><figcaption>① 学校のメールに届くコードでログイン</figcaption></figure>
+      <figure><img src="img/screens/rokuon-login.png" alt="ログイン画面。メールアドレスと、メールで届く認証コードを入れる"><figcaption>① 学校のメールに届くコードでログイン</figcaption></figure>
       <figure><img src="img/screens/rokuon-main.png" alt="区分・面談形式・学生・担当スタッフを選ぶ画面。下にファイル名が表示される"><figcaption>② 区分・学生・担当を選ぶ。ファイル名が自動でできる</figcaption></figure>
       <figure><img src="img/screens/rokuon-modal.png" alt="録音前に、スタッフと学生がそれぞれ名乗るよう促す画面"><figcaption>③ 録音の前に、お互いに名乗る</figcaption></figure>
       <figure><img src="img/screens/rokuon-recording.png" alt="録音中の画面。経過時間が表示される"><figcaption>④ 録音中は経過時間が出る</figcaption></figure>
@@ -631,7 +631,7 @@ footer{border-top:6px solid var(--line);margin-top:56px;padding-top:18px;font-si
     </div>
 
     <ol class="steps">
-      <li><div><b>録音する（Webページ）</b><br>GitHub Pages に置いた1枚のWebページで録音します。区分（面談／継続支援）、学生、担当スタッフを選んで録音ボタンを押すだけです。ログインは、学校のメールアドレスに届く6桁のコード（10分間有効）で行います。
+      <li><div><b>録音する（Webページ）</b><br>GitHub Pages に置いた1枚のWebページで録音します。区分（面談／継続支援）、学生、担当スタッフを選んで録音ボタンを押すだけです。ログインは、学校のメールアドレスに届く確認用のコードで行います。
         <p class="note">録音は、ブラウザの中で話し声向けの軽いMP3（モノラル・32kbps）に変換してから送ります。1時間の面談でも約14MBです。送信に失敗しても、録音は端末の中に残り、あとからダウンロードできます。</p></div></li>
       <li><div><b>保存する（Google Apps Script → Drive・スプレッドシート）</b><br>Google Apps Script が音声を受け取り、Drive のフォルダに保存して、スプレッドシートの「履歴」に1行足します。最初の状態は「未処理」です。
         <p class="note">ファイル名は「区分_学籍番号_日付_担当」の形に決めています（例：学生面談_0000_261225_担当名）。あとの処理は、このファイル名だけを手がかりに、だれの・いつの・どの面談かを判断します。第1部ワーク2の「データの持ち方」と同じ考え方です。</p></div></li>
