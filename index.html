@@ -215,6 +215,8 @@ tr.core td.t{color:var(--accent)}
 table.plan td.ok{font-weight:700}
 table.plan td.ng{opacity:.7}
 .shots-l{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 14px}
+.shots-l.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:640px){.shots-l.two{grid-template-columns:1fr}}
 .shots-l figure{margin:0;min-width:0;display:grid;gap:6px;align-content:start}
 .shots-l img{display:block;width:100%;height:auto;border:2px solid var(--line);background:#fff}
 .shots-l figcaption{font-size:13px;line-height:1.6}
@@ -407,7 +409,14 @@ footer{border-top:6px solid var(--line);margin-top:56px;padding-top:18px;font-si
       <a class="card link-card" href="#k4"><b>面談の記録：録音ボタンだけで、チームの記録に</b><small>面談を録音すると、夜のうちに文字起こしが学生ごとの記録に入る。160人の学生を、担当だけでなくチームで支える。</small><span class="to">→ Work 3「集計の自動化」で試す</span></a>
     </div>
     <p class="note">それぞれの詳しい説明は、第2部（神山まるごと高専のやり方）にあります。カードを押すと移動します。<span class="paid">有償版</span> の印は、有償版（Google AI Pro for Education）の機能を使っている所です。ワークは、学校の今のアカウントでできることで進めます。</p>
-    <p class="note"><span class="flag">実際の小テストのプリント（後で共有）</span></p>
+    <details class="fold l">
+      <summary>実際のプリントを見る（基礎数学Ⅰ・10月16日の回）</summary>
+      <p>この日は、授業のはじめの10分で前の回の範囲の小テストを行い、そのあと授業プリントで新しい単元に入りました。どちらも、授業の設計から同じ型で作ったものです。</p>
+      <div class="shots-l two">
+        <figure><img src="img/prints/kotest-04.png" alt="基礎数学Ⅰ 小テスト④。三角比の表を埋める問題、角を求める問題、1つの値から残りを求める問題" loading="lazy"><figcaption><b>1</b>　前の回の小テスト（10分・三角比）</figcaption></figure>
+        <figure><img src="img/prints/lesson-1016.png" alt="基礎数学Ⅰ 後期第5回ワークシート 正弦定理。今日のゴール、中学の復習、正弦定理の証明の穴うめ、例題" loading="lazy"><figcaption><b>2</b>　その日の授業プリント（正弦定理）</figcaption></figure>
+      </div>
+    </details>
   </article>
 
   <article class="work" id="choose">
@@ -986,7 +995,7 @@ AIや自動化で効果が大きそうなものを3つ選んで、理由を一�
       <li>記録を読めるのは、権限を与えたスタッフだけ</li>
       <li>録音は、面談の最初に学生の了承を得てから始める</li>
     </ul>
-    <p class="note"><span class="flag">「権限」「録音の了承」の2行が実際の運用どおりか</span></p>
+    
 
     <h4>ほかにも作っています</h4>
     <div class="cards">
