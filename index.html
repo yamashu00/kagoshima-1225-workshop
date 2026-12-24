@@ -108,6 +108,8 @@ ol.steps[start="2"]{counter-reset:s 1}ol.steps[start="3"]{counter-reset:s 2}ol.s
 ol.steps > li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}
 ol.steps > li::before{content:counter(s);font-family:var(--f-display);font-weight:800;font-size:15px;width:30px;height:30px;display:grid;place-items:center;border:2px solid var(--line);border-radius:50%;margin-top:1px}
 ol.steps > li > div{min-width:0}
+ol.sub{margin:8px 0 4px;padding-left:1.4em;display:grid;gap:2px}
+ol.sub li{list-style:decimal}
 .note{font-size:14px;color:var(--sub);margin:4px 0 0}
 
 /* prompt box */
@@ -423,8 +425,8 @@ AIや自動化で効果が大きそうなものを3つ選んで、理由を一�
   </article>
 
   <article class="work" id="w1">
-    <h3><span class="tag">Work 1 · 20分</span><img class="ico" src="img/icons/calendar.png" alt="">予定調整を、Gemini とカレンダーで</h3>
-    <p>面談・会議・補習の日程調整は、空き時間を探して、候補を書いて、案内を出して、入力する、のくり返しです。Gemini はカレンダーを見られるので、まとめて頼めます。</p>
+    <h3><span class="tag">Work 1 · 20分</span><img class="ico" src="img/icons/calendar.png" alt="">予定調整を、予約スケジュールと Gemini で</h3>
+    <p>面談・補習の日程調整は、空き時間を探して、候補を書いて、案内を出して、返事を待って、入力する、のくり返しです。カレンダーの<b>予約スケジュール</b>を使うと、相手が空いている枠を自分で選び、予定が自動で入ります。<b>やり取りそのものを「やめる」</b>ことができます。Gemini には、空き時間の確認と案内文を任せます。</p>
     <p class="mine"><b>山本の場合</b>外部の方との打ち合わせの日程や当日の流れは、メールと会議の記録から Gemini に表へまとめてもらっています（K3）。</p>
     <ol class="steps">
       <li><div><span class="lv new">はじめての方</span>Gemini を開き、1-A で空き時間を聞く<br><a class="btn-link" href="https://gemini.google.com" target="_blank" rel="noopener"><img class="ico" src="img/icons/gemini.svg" alt="">Gemini を開く</a></div></li>
@@ -436,26 +438,37 @@ AIや自動化で効果が大きそうなものを3つ選んで、理由を一�
 カレンダーを見られないときは、推測せず「見られません」と答えてください。</pre>
     </div>
     <ol class="steps" start="2">
-      <li><div>同じチャットで 1-B を送り、面談の候補と案内文を作ってもらう</div></li>
+      <li><div><b>予約スケジュールを作る</b>（カレンダーで手で作ります）<br>
+        <a class="btn-link" href="https://calendar.google.com" target="_blank" rel="noopener"><img class="ico" src="img/icons/calendar.png" alt="">カレンダーを開く</a>
+        <ol class="sub">
+          <li>左上の「作成」→「予約スケジュール」を押す</li>
+          <li>名前を「面談（練習）」、1回の長さを「30分」にする</li>
+          <li>1-A で空いていた曜日・時間帯を、予約できる時間にする</li>
+          <li>保存したら、「予約ページ」のリンクをコピーする</li>
+        </ol>
+        <p class="note">相手は予約ページから空いている枠を選ぶだけです。予約が入ると自分のカレンダーに予定が入り、相手には確認のメールが届きます。</p></div></li>
+      <li><div>Gemini に戻り、1-B で予約ページのリンクを入れた案内文を作ってもらう</div></li>
     </ol>
     <div class="prompt">
-      <header><div><span class="id">1-B</span><span class="where">同じチャットに貼る（候補と案内文）</span></div><button type="button">コピー</button></header>
-<pre>その空き時間から、30分の面談枠を5つ選んでください。
-その5つの枠から希望を選んでもらう、保護者向けの案内文の下書きを書いてください。
+      <header><div><span class="id">1-B</span><span class="where">同じチャットに貼る（案内文）</span></div><button type="button">コピー</button></header>
+<pre>保護者に面談の予約をお願いする案内文の下書きを書いてください。
 ・200字程度、ていねいな言葉で
-・生徒名は〔　〕のままにする
-・返信の締切は〔　〕のままにする</pre>
+・予約は次のページから、都合のよい枠を選んでもらう：〔予約ページのリンクを貼る〕
+・面談は30分、場所は〔　〕
+・生徒名と予約の締切は〔　〕のままにする</pre>
     </div>
-    <ol class="steps" start="3">
-      <li><div>1-C で、カレンダーに練習の予定を入れてもらう。入ったのを確かめたら消す</div></li>
-    </ol>
-    <div class="prompt">
-      <header><div><span class="id">1-C</span><span class="where">同じチャットに貼る（予定を入れる）</span></div><button type="button">コピー</button></header>
+    <p class="note">予約スケジュールが作れない人（学校の設定で止められている場合）は、1-B の代わりに「その空き時間から30分の面談枠を5つ選び、希望を聞く案内文を書いて」と頼みます。</p>
+    <details class="fold l">
+      <summary><span class="lv exp">慣れている方</span>Gemini に予定を入れてもらう（1-C）</summary>
+      <div class="prompt">
+        <header><div><span class="id">1-C</span><span class="where">Gemini に貼る（予定を入れる）</span></div><button type="button">コピー</button></header>
 <pre>Google カレンダーに、次の予定を入れてください。
 日時：来週の〔水〕曜日の〔16時から16時30分〕
 題名：〔面談（練習）〕
 ほかの人は招待しないでください。入れる前に、日時と題名を私に見せて確かめてください。</pre>
-    </div>
+      </div>
+      <p class="note">練習で入れた予定は、カレンダーで確かめたら消します。</p>
+    </details>
     <details class="fold l">
       <summary><span class="lv exp">慣れている方</span>メールに散らばった締切を集める（1-D）</summary>
       <div class="prompt">
@@ -1074,7 +1087,7 @@ AIや自動化で効果が大きそうなものを3つ選んで、理由を一�
     <li><div>選んだ人は、隣の先生に一言で伝える</div></li>
     <li><div>アンケートに、この場で答える（スクリーンの QR コードから）</div></li>
   </ol>
-  <p class="note">例：作ったスキルを同じ学科の先生に渡す／面談の希望調査のフローを1週間動かしてみる／面談の日程調整を Gemini に頼んでみる</p>
+  <p class="note">例：面談の日程調整を予約スケジュールにしてみる／作ったスキルを同じ学科の先生に渡す／面談の希望調査のフローを1週間動かしてみる</p>
   <p class="note"><span class="flag">アンケートの QR コード</span></p>
 </section>
 
