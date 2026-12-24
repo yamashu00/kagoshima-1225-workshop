@@ -1152,6 +1152,7 @@ AIや自動化で効果が大きそうなものを3つ選んで、理由を一�
   }
   function label(){ if(btn) btn.textContent = isDark() ? 'ライト表示' : 'ダーク表示'; }
   try{ var saved=localStorage.getItem(KEY); if(saved==='dark'||saved==='light') root.setAttribute('data-theme',saved); }catch(e){}
+  if(!root.getAttribute('data-theme')) root.setAttribute('data-theme','light');
   label();
   if(btn) btn.addEventListener('click',function(){
     var next=isDark()?'light':'dark';
