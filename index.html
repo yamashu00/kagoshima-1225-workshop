@@ -214,6 +214,12 @@ tr.core td.t{color:var(--accent)}
 .free b{display:inline-block;font-size:12px;letter-spacing:.06em;margin-right:10px;background:var(--inv-fg);color:var(--inv-bg);padding:0 6px}
 table.plan td.ok{font-weight:700}
 table.plan td.ng{opacity:.7}
+.shots-l{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 14px}
+.shots-l figure{margin:0;min-width:0;display:grid;gap:6px;align-content:start}
+.shots-l img{display:block;width:100%;height:auto;border:2px solid var(--line);background:#fff}
+.shots-l figcaption{font-size:13px;line-height:1.6}
+.shots-l figcaption b{font-family:var(--f-display);font-weight:800;font-size:17px;margin-right:4px}
+@media (max-width:640px){.shots-l{grid-template-columns:1fr}}
 .example{border:2px dashed var(--inv-fg);padding:16px 18px 10px;margin:28px 0 18px}
 .ex-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:4px}
 .ex-label{font-family:var(--f-display);font-weight:800;font-size:13px;letter-spacing:.14em;background:var(--inv-fg);color:var(--inv-bg);padding:3px 12px}
@@ -446,6 +452,17 @@ AIや自動化で効果が大きそうなものを3つ選んで、理由を一�
           <li>1-A で空いていた曜日・時間帯を、予約できる時間にする</li>
           <li>保存したら、「予約ページ」のリンクをコピーする</li>
         </ol>
+        <details class="fold l">
+          <summary>画面で見る（3枚）</summary>
+          <div class="shots-l">
+            <figure><img src="img/screens/appt-menu.png" alt="カレンダーの左上の「作成」を押すと出るメニュー。「予約スケジュール」を赤い枠で囲んでいる" loading="lazy"><figcaption><b>1</b>　左上の「作成」→「予約スケジュール」</figcaption></figure>
+            <figure><img src="img/screens/appt-form.png" alt="予約スケジュールの設定画面。名前「面談（練習）」、予約の長さ30分、月・水・金の15時30分から17時を予約できる時間にしている" loading="lazy"><figcaption><b>2</b>　名前・長さ（30分）・予約できる曜日と時間を入れて、「次へ」→「保存」</figcaption></figure>
+            <figure><img src="img/screens/appt-link.png" alt="予約ページを共有する画面。「リンクをコピー」を赤い枠で囲んでいる" loading="lazy"><figcaption><b>3</b>　保存した予約スケジュールを開き、「共有」→「リンクをコピー」</figcaption></figure>
+          </div>
+          <p class="note">画面はイメージです。実際の画面とは細かい所が違うことがあります。</p>
+          <p>動画で見たい人：<a class="btn-link" href="https://youtu.be/D_3tqnh12oE?t=450" target="_blank" rel="noopener">予約スケジュールの作り方（動画・7分30秒から）</a></p>
+          <p class="note">動画は少し前のものなので、今の画面と見た目が違う所があります。</p>
+        </details>
         <p class="note">相手は予約ページから空いている枠を選ぶだけです。予約が入ると自分のカレンダーに予定が入り、相手には確認のメールが届きます。</p></div></li>
       <li><div>Gemini に戻り、1-B で予約ページのリンクを入れた案内文を作ってもらう</div></li>
     </ol>
