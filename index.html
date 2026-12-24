@@ -305,7 +305,7 @@ footer{border-top:6px solid var(--line);margin-top:56px;padding-top:18px;font-si
         <li><a href="#intro"><b>実践紹介</b><span>今日の道具で、ここまでできる</span></a></li>
         <li><a href="#choose"><b>Step 0</b><span>題材にする業務を選ぶ</span></a></li>
         <li><a href="#w1"><b>Work 1</b><span>予定調整を、Gemini とカレンダーで</span></a></li>
-        <li><a href="#break1"><b>休憩</b><span>おまけ：資料から「解説ラジオ」</span></a></li>
+        <li><a href="#break1"><b>休憩</b><span>おまけ：前半の話を「解説ラジオ」に</span></a></li>
         <li><a href="#w2"><b>Work 2</b><span>業務の手順をスキルにする</span></a></li>
         <li><a href="#break2"><b>休憩</b><span>おまけ：文章だけで「動く教材」</span></a></li>
         <li><a href="#w3"><b>Work 3</b><span>集計を自動にする（Studio）</span></a></li>
@@ -349,7 +349,7 @@ footer{border-top:6px solid var(--line);margin-top:56px;padding-top:18px;font-si
       <tr class="core"><td class="t">13:40</td><td>実践紹介：今日の道具で、ここまでできる（15分）</td><td>Google AI Pro ほか</td></tr>
       <tr class="core"><td class="t">13:55</td><td>Step 0　題材にする業務を選ぶ（10分）</td><td>Gemini</td></tr>
       <tr class="core"><td class="t">14:05</td><td>Work 1　予定調整（20分）</td><td>Gemini・カレンダー</td></tr>
-      <tr><td class="t">14:25</td><td>休憩＋おまけ「解説ラジオ」（10分）</td><td>Gemini Notebook</td></tr>
+      <tr><td class="t">14:25</td><td>休憩＋おまけ「前半のふりかえりラジオ」（10分）</td><td>Gemini Notebook</td></tr>
       <tr class="core"><td class="t">14:35</td><td>Work 2　業務の手順をスキルにする（40分）</td><td>Gemini（スキル）</td></tr>
       <tr><td class="t">15:15</td><td>休憩＋おまけ「動く教材」（10分）</td><td>Gemini（Canvas）</td></tr>
       <tr class="core"><td class="t">15:25</td><td>Work 3　集計を自動にする（50分）</td><td>フォーム・シート・Workspace Studio</td></tr>
@@ -509,17 +509,16 @@ AIや自動化で効果が大きそうなものを3つ選んで、理由を一�
 
   <aside class="break" id="break1" aria-label="休憩">
     <div class="break-head"><span class="break-time">14:25 – 14:35</span><span class="break-title">休憩　＋　見るだけのおまけ</span></div>
-    <h4>資料を入れるだけで、2人が話す「解説ラジオ」ができる</h4>
-    <p>Gemini Notebook に資料（PDF・Web ページ）を入れると、その内容を2人の話し手が対話で解説する音声を作れます。休憩中に、鹿児島県の「生成AI活用」ハンドブックを入れて作った音声を流します。長い通知や手引きも、通勤中に聞いて頭に入れられます。</p>
-    <p class="note">工業の例：検定・資格の公開資料（試験案内・過去問の解説など）を入れると、生徒が通学中に聞ける対策番組になります。</p>
+    <h4>さっきの話が、2人が話す「解説ラジオ」になる</h4>
+    <p>前半（はじめに〜Work 1）で講師が話した内容を録音しておき、休憩のあいだに Gemini Notebook に入れて、2人の話し手が対話でふりかえる音声を作ります。休憩明けに、できた音声を少し流します。</p>
+    <p class="note">ほかの使い方：長い通知や手引きを入れて通勤中に聞く／研修や会議の録音から、参加できなかった人向けのまとめを作る。工業の例では、検定の公開資料から生徒向けの対策番組も作れます。</p>
     <div class="prompt">
       <header><div><span class="id">おまけ 1</span><span class="where">Gemini Notebook で「音声解説」を作るときの指示</span></div><button type="button">コピー</button></header>
-<pre>学校の先生が、通勤中に聞いて内容をつかめる解説にしてください。
-「先生が気をつけること」と「生徒に使わせるときに気をつけること」を分けて話してください。
-最後に「明日から守ること」を3つにまとめてください。</pre>
+<pre>研修の前半で話した内容のふりかえりにしてください。
+参加した先生が、休憩明けに聞いて要点を思い出せるように、5分程度で。
+最後に「後半で自分の業務に試すこと」を3つにまとめてください。</pre>
     </div>
     <a class="btn-link" href="https://notebook.google.com" target="_blank" rel="noopener"><img class="ico" src="img/icons/gemini.svg" alt="">Gemini Notebook を開く</a>
-    <p class="note"><span class="flag">音声は前日までに作っておく</span></p>
   </aside>
 
   <article class="work" id="w2">
