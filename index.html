@@ -23,16 +23,19 @@
   --inv-fg:#f5f5f3;
   --inv-sub:#a9a9a6;
   --inv-soft:#222222;
+  --accent:#1A56DB;
+  --accent-soft:#EDF2FC;
+  --accent-inv:#8AB4FF;
   --f-display:"Jost","Futura","Century Gothic",sans-serif;
   --f-body:"Zen Kaku Gothic New","Yu Gothic","YuGothic","Hiragino Kaku Gothic ProN",sans-serif;
   --f-mono:"JetBrains Mono","SFMono-Regular",Menlo,monospace;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --paper:#121212;--ink:#efefec;--sub:#a3a3a0;--line:#efefec;--soft:#1d1d1d;--hair:#3a3a3a;--flag:#ff7a63;
-  --inv-bg:#efefec;--inv-fg:#121212;--inv-sub:#555552;--inv-soft:#dcdcd8;color-scheme:dark}}
+  --inv-bg:#efefec;--inv-fg:#121212;--inv-sub:#555552;--inv-soft:#dcdcd8;--accent:#8AB4FF;--accent-soft:#18213A;--accent-inv:#1A56DB;color-scheme:dark}}
 :root[data-theme="dark"]{
   --paper:#121212;--ink:#efefec;--sub:#a3a3a0;--line:#efefec;--soft:#1d1d1d;--hair:#3a3a3a;--flag:#ff7a63;
-  --inv-bg:#efefec;--inv-fg:#121212;--inv-sub:#555552;--inv-soft:#dcdcd8;color-scheme:dark}
+  --inv-bg:#efefec;--inv-fg:#121212;--inv-sub:#555552;--inv-soft:#dcdcd8;--accent:#8AB4FF;--accent-soft:#18213A;--accent-inv:#1A56DB;color-scheme:dark}
 
 *{box-sizing:border-box}
 body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.85;letter-spacing:.02em;
@@ -190,6 +193,19 @@ details.fold.l > .prompt{margin:0}
 a.link-card{text-decoration:none;display:grid;gap:6px;align-content:start}
 a.link-card:hover{background:var(--soft)}
 a.link-card .to{font-size:13px;font-weight:700;margin-top:4px}
+/* アクセント：大事な所だけに使う */
+.work > p b,.break > p b,.lead b{color:var(--accent)}
+.kamiyama .work > p b{color:var(--accent-inv)}
+.quote{color:var(--accent)}
+.kamiyama .quote{color:var(--accent-inv)}
+.cards.key .card{border-color:var(--accent);background:var(--accent-soft)}
+.cards.key .card b{color:var(--accent)}
+#pm .work h3 .tag{color:var(--accent);border-color:var(--accent)}
+.peak{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;background:var(--accent);color:var(--paper);padding:2px 10px;white-space:nowrap}
+tr.core td{font-weight:700}
+tr.core td.t{color:var(--accent)}
+.toc-list a.cur{box-shadow:inset 4px 0 0 var(--accent)}
+.pick[aria-checked="true"]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
 .example{border:2px dashed var(--inv-fg);padding:16px 18px 10px;margin:28px 0 18px}
 .ex-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:4px}
 .ex-label{font-family:var(--f-display);font-weight:800;font-size:13px;letter-spacing:.14em;background:var(--inv-fg);color:var(--inv-bg);padding:3px 12px}
@@ -314,13 +330,13 @@ footer{border-top:6px solid var(--line);margin-top:56px;padding-top:18px;font-si
       <tr><td class="t">9:00</td><td>午前の部（授業での AI 活用）</td><td></td></tr>
       <tr><td class="t">12:30</td><td>昼食</td><td></td></tr>
       <tr><td class="t">13:30</td><td>はじめに：開けるかの確認・ペアづくり（10分）</td><td>Gemini</td></tr>
-      <tr><td class="t">13:40</td><td>実践紹介：今日の道具で、ここまでできる（15分）</td><td>Google AI Pro ほか</td></tr>
-      <tr><td class="t">13:55</td><td>Step 0　題材にする業務を選ぶ（10分）</td><td>Gemini</td></tr>
-      <tr><td class="t">14:05</td><td>Work 1　予定調整（20分）</td><td>Gemini・カレンダー</td></tr>
+      <tr class="core"><td class="t">13:40</td><td>実践紹介：今日の道具で、ここまでできる（15分）</td><td>Google AI Pro ほか</td></tr>
+      <tr class="core"><td class="t">13:55</td><td>Step 0　題材にする業務を選ぶ（10分）</td><td>Gemini</td></tr>
+      <tr class="core"><td class="t">14:05</td><td>Work 1　予定調整（20分）</td><td>Gemini・カレンダー</td></tr>
       <tr><td class="t">14:25</td><td>休憩＋おまけ「解説ラジオ」（10分）</td><td>Gemini Notebook</td></tr>
-      <tr><td class="t">14:35</td><td>Work 2　業務の手順をスキルにする（40分）</td><td>Gemini（スキル）</td></tr>
+      <tr class="core"><td class="t">14:35</td><td>Work 2　業務の手順をスキルにする（40分）</td><td>Gemini（スキル）</td></tr>
       <tr><td class="t">15:15</td><td>休憩＋おまけ「動く教材」（10分）</td><td>Gemini（Canvas）</td></tr>
-      <tr><td class="t">15:25</td><td>Work 3　集計を自動にする（50分）</td><td>フォーム・シート・Workspace Studio</td></tr>
+      <tr class="core"><td class="t">15:25</td><td>Work 3　集計を自動にする（50分）</td><td>フォーム・シート・Workspace Studio</td></tr>
       <tr><td class="t">16:15</td><td>第2部　録音くんの仕組み／この先：AIエージェント（20分）</td><td></td></tr>
       <tr><td class="t">16:35</td><td>最後に：明日の一実践・アンケート（15分）</td><td></td></tr>
       <tr><td class="t">16:50</td><td>予備（10分）</td><td></td></tr>
@@ -330,12 +346,12 @@ footer{border-top:6px solid var(--line);margin-top:56px;padding-top:18px;font-si
 
   <ol class="steps">
     <li><div>学校のアカウントで Gemini を開く<br><a class="btn-link" href="https://gemini.google.com" target="_blank" rel="noopener">Gemini を開く</a></div></li>
-    <li><div>左のメニューの「カスタマイズ」→ 上に並ぶ「スキル」が出るかを見る<p class="note">「カスタマイズ」が「その他」の中にある場合があります。出ない人は、ワーク 2・3 は講師の画面を見ます。</p></div></li>
+    <li><div>左のメニューの「カスタマイズ」→ 上に並ぶ「スキル」が出るかを見る<p class="note">「カスタマイズ」が「その他」の中にある場合があります。出ない人は、Work 2 で講師の画面を見ます。</p></div></li>
     <li><div>「カスタマイズ」→「連携サービス」に Google Workspace があるかを見る</div></li>
-    <li><div>Google Workspace Studio が開くかを見る<br><a class="btn-link" href="https://studio.workspace.google.com" target="_blank" rel="noopener">Studio を開く</a><p class="note">開かない人は、ワーク 4 で講師の画面を見て、設計のメモを書きます。</p></div></li>
+    <li><div>Google Workspace Studio が開くかを見る<br><a class="btn-link" href="https://studio.workspace.google.com" target="_blank" rel="noopener">Studio を開く</a><p class="note">開かない人は、Work 3 で講師の画面を見て、設計のメモを書きます。</p></div></li>
   </ol>
   <h4>今日、通して大事にすること</h4>
-  <div class="cards">
+  <div class="cards key">
     <div class="card"><b>入れる前に、個人情報がないか見る</b><small>生徒の名前・成績・家庭の事情は入れない</small></div>
     <div class="card"><b>数字と固有名詞は、AI を信じない</b><small>日付・金額・人名・型番は、必ず元の資料で確かめる</small></div>
     <div class="card"><b>自動にする前に、やめられないか考える</b><small>いらない業務を自動にしても、時間は戻らない</small></div>
@@ -397,7 +413,7 @@ footer{border-top:6px solid var(--line);margin-top:56px;padding-top:18px;font-si
 全部聞き終わったら、それぞれを「やめる／減らす／まとめる／任せる」に分けた表にし、
 AIや自動化で効果が大きそうなものを3つ選んで、理由を一言ずつ書いてください。</pre>
     </div>
-    <p class="note">選んだ業務を、ワークシートかメモに1行で書いておきます。ワーク 2・3 で使います。</p>
+    <p class="note">選んだ業務を、ワークシートかメモに1行で書いておきます。Work 2・3 で使います。</p>
   </article>
 
   <article class="work" id="w1">
@@ -562,7 +578,7 @@ AIや自動化で効果が大きそうなものを3つ選んで、理由を一�
   </aside>
 
   <article class="work" id="w3">
-    <h3><span class="tag">Work 3 · 50分</span>集計を自動にする（Workspace Studio）</h3>
+    <h3><span class="tag">Work 3 · 50分</span>集計を自動にする（Workspace Studio）<span class="peak">今日の山場</span></h3>
     <p>今日の山場です。フォームに回答が届くたびに、Gemini が要約し、スプレッドシートに1行ずつ貯め、自分の Chat に知らせる仕組みを作ります。一度作れば、あとは何もしなくても回ります。</p>
     <p class="mine"><b>山本の場合</b>面談の録音を、毎晩自動で文字起こしして、学生ごとの記録に足す仕組みを作りました（K4）。</p>
     <div class="flow-l" role="list">
@@ -978,9 +994,9 @@ AIや自動化で効果が大きそうなものを3つ選んで、理由を一�
     <div class="tbl"><table>
       <thead><tr><th>段階</th><th>道具</th><th>任せること</th><th>今日の位置</th></tr></thead>
       <tbody>
-        <tr><td class="t">1</td><td><img class="ico" src="img/icons/gemini.svg" alt="">Gemini のチャット</td><td>その場の質問・下書き</td><td>ワーク 1</td></tr>
-        <tr><td class="t">2</td><td><img class="ico" src="img/icons/gemini.svg" alt="">スキル</td><td>決まった手順と、知っておくこと</td><td>ワーク 2・3</td></tr>
-        <tr><td class="t">3</td><td>Workspace Studio</td><td>「フォームが届いたら」など、毎回同じ流れ</td><td>ワーク 4</td></tr>
+        <tr><td class="t">1</td><td><img class="ico" src="img/icons/gemini.svg" alt="">Gemini のチャット</td><td>その場の質問・下書き</td><td>Step 0・Work 1</td></tr>
+        <tr><td class="t">2</td><td><img class="ico" src="img/icons/gemini.svg" alt="">スキル</td><td>決まった手順と、知っておくこと</td><td>Work 2</td></tr>
+        <tr><td class="t">3</td><td>Workspace Studio</td><td>「フォームが届いたら」など、毎回同じ流れ</td><td>Work 3</td></tr>
         <tr><td class="t">4</td><td>AIエージェント（Gemini のエージェント機能など）</td><td>いくつもの手順を、目的ごと任せる</td><td>この先（学校のアカウントでは、まだ使えないものもある）</td></tr>
         <tr><td class="t">5</td><td>開発用のAIエージェント（Google Antigravity など）</td><td>プログラムを書かせて、道具や仕組みそのものを作る</td><td>この先（興味がある人向け）</td></tr>
       </tbody>
@@ -1013,8 +1029,8 @@ AIや自動化で効果が大きそうなものを3つ選んで、理由を一�
     <p class="quote">AIで生まれた時間を、<br>生徒と向き合う時間に。</p>
     <h4>明日からのヒント</h4>
     <ol class="steps">
-      <li><div>毎週くり返している業務を1つ選び、手順を書き出す（ワーク 3 のスキルにする）</div></li>
-      <li><div>そのうち「毎回同じ流れ」の部分を、Workspace Studio で自動にする（ワーク 4）</div></li>
+      <li><div>毎週くり返している業務を1つ選び、手順を書き出す（Work 2 のスキルにする）</div></li>
+      <li><div>そのうち「毎回同じ流れ」の部分を、Workspace Studio で自動にする（Work 3）</div></li>
       <li><div>うまくいったスキルやフローを、同じ学科・分掌の先生に渡す</div></li>
     </ol>
     <h4>参考</h4>
