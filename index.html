@@ -104,7 +104,7 @@ nav.toc{padding-block:28px 8px}
 h4{font-size:16px;font-weight:700;margin:26px 0 8px;padding-left:12px;border-left:4px solid var(--line)}
 
 ol.steps{list-style:none;counter-reset:s;margin:10px 0;padding:0;display:grid;gap:10px}
-ol.steps[start="2"]{counter-reset:s 1}ol.steps[start="3"]{counter-reset:s 2}ol.steps[start="4"]{counter-reset:s 3}ol.steps[start="5"]{counter-reset:s 4}
+ol.steps[start="2"]{counter-reset:s 1}ol.steps[start="3"]{counter-reset:s 2}ol.steps[start="4"]{counter-reset:s 3}ol.steps[start="5"]{counter-reset:s 4}ol.steps[start="6"]{counter-reset:s 5}ol.steps[start="7"]{counter-reset:s 6}ol.steps[start="8"]{counter-reset:s 7}ol.steps[start="9"]{counter-reset:s 8}ol.steps[start="10"]{counter-reset:s 9}
 ol.steps > li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}
 ol.steps > li::before{content:counter(s);font-family:var(--f-display);font-weight:800;font-size:15px;width:30px;height:30px;display:grid;place-items:center;border:2px solid var(--line);border-radius:50%;margin-top:1px}
 ol.steps > li > div{min-width:0}
@@ -435,7 +435,7 @@ AIや自動化で効果が大きそうなものを3つ選んで、理由を一�
     <p>面談・補習の日程調整は、空き時間を探して、候補を書いて、案内を出して、返事を待って、入力する、のくり返しです。カレンダーの<b>予約スケジュール</b>を使うと、相手が空いている枠を自分で選び、予定が自動で入ります。<b>やり取りそのものを「やめる」</b>ことができます。Gemini には、空き時間の確認と案内文を任せます。</p>
     <p class="mine"><b>山本の場合</b>外部の方との打ち合わせの日程や当日の流れは、メールと会議の記録から Gemini に表へまとめてもらっています（K3）。</p>
     <ol class="steps">
-      <li><div><span class="lv new">はじめての方</span>Gemini を開き、1-A で空き時間を聞く<br><a class="btn-link" href="https://gemini.google.com" target="_blank" rel="noopener"><img class="ico" src="img/icons/gemini.svg" alt="">Gemini を開く</a></div></li>
+      <li><div><span class="lv new">はじめての方</span>Gemini を開き、入力欄の近くにあるモデルの選択で<b>「自動モード」</b>を選んでから、1-A で空き時間を聞く<p class="note">ほかのモデルを選んでいると、「お手伝いできません」と断られることがあります。</p><a class="btn-link" href="https://gemini.google.com" target="_blank" rel="noopener"><img class="ico" src="img/icons/gemini.svg" alt="">Gemini を開く</a></div></li>
     </ol>
     <div class="prompt">
       <header><div><span class="id">1-A</span><span class="where">Gemini に貼る（空き時間を聞く）</span></div><button type="button">コピー</button></header>
@@ -543,7 +543,7 @@ AIや自動化で効果が大きそうなものを3つ選んで、理由を一�
     </div>
     <div class="prompt">
       <header><div><span class="id">2-C</span><span class="where">同じチャットに貼る（スキルにする）</span></div><button type="button">コピー</button></header>
-<pre>今のやり取りのやり方を、次も同じようにできるスキルにして</pre>
+<pre>今のやり取りのやり方を、次も同じようにできるスキルにして。スキルの名前以外は、日本語で書いて</pre>
     </div>
     <p class="note">左のメニューの「カスタマイズ」→「スキル」で、増えていることを確かめます。</p>
     <details class="fold l">
@@ -638,17 +638,21 @@ AIや自動化で効果が大きそうなものを3つ選んで、理由を一�
     <ol class="steps">
       <li><div>Google フォームを新しく作り、題を「面談の希望調査（練習）」にする。質問を4つ作る：<b>クラス</b>（短文）／<b>希望の日時</b>（段落）／<b>相談したいこと</b>（段落）／<b>連絡事項</b>（段落）<br>
         <a class="btn-link" href="https://forms.new" target="_blank" rel="noopener"><img class="ico" src="img/icons/forms.png" alt="">新しいフォームを作る</a>
-        <p class="note">練習なので、名前は聞きません。質問の名前は、このとおりにします（あとでフローが使います）。</p></div></li>
-      <li><div>フォームの「回答」タブで「スプレッドシートにリンク」を押し、新しいシートを作る。名前は「面談の希望調査 集計（練習）」</div></li>
+        <p class="note">練習なので、名前は聞きません。質問の名前は、このとおりにします（あとでフローが使います）。フォームに Gemini の作成欄が出ていれば、4つの質問をまとめて作ってもらうこともできます。</p></div></li>
+      <li><div>右上の<b>「公開」</b>を押す<p class="note">公開しないと、回答を送れません。学校のアカウントなら、校内の人だけが答えられる設定で公開できます。</p></div></li>
+      <li><div>「回答」タブで「スプレッドシートにリンク」を押し、新しいシートを作る。名前は「面談の希望調査 集計（練習）」</div></li>
+      <li><div>開いたシートの左下の「＋」で新しいタブを作り、名前を<b>「要約」</b>にする。1行目に見出しを3つ入れる：<b>回答日時</b>／<b>クラス</b>／<b>Geminiの結果</b>
+        <p class="note">最初からある「フォームの回答 1」タブに足すと、生の回答と要約が混ざってしまいます。要約は別のタブに貯めます。</p></div></li>
       <li><div>Workspace Studio を開き、3-A を最初の欄に貼ってフローを作ってもらう<br>
-        <a class="btn-link" href="https://studio.workspace.google.com" target="_blank" rel="noopener">Workspace Studio を開く</a></div></li>
+        <a class="btn-link" href="https://studio.workspace.google.com" target="_blank" rel="noopener">Workspace Studio を開く</a>
+        <p class="note">貼ると画面が白っぽくなりますが、入力欄が広がっただけです。そのまま送ってください。</p></div></li>
     </ol>
     <div class="prompt">
       <header><div><span class="id">3-A</span><span class="where">Studio の最初の欄に貼る</span></div><button type="button">コピー</button></header>
-<pre>Google フォーム「面談の希望調査（練習）」に回答が送信されたら、回答の「クラス」「希望の日時」「相談したいこと」「連絡事項」を Gemini で要約し、その結果をスプレッドシート「面談の希望調査 集計（練習）」に1行追加し、Google Chat で私に通知するフローを作ってください。</pre>
+<pre>Google フォーム「面談の希望調査（練習）」に回答が送信されたら、回答の「クラス」「希望の日時」「相談したいこと」「連絡事項」を Gemini で要約し、その結果をスプレッドシート「面談の希望調査 集計（練習）」の「要約」タブに1行追加し、Google Chat で私に通知するフローを作ってください。</pre>
     </div>
-    <ol class="steps" start="4">
-      <li><div>できたフローの「Gemini に相談」の指示を 3-B に差し替える。《 》の所は「＋変数」からフォームの回答を入れる</div></li>
+    <ol class="steps" start="6">
+      <li><div>できたフローの「Gemini に相談」の指示を開き、<b>もとの文を全部消してから</b> 3-B を貼る。《 》の所は「＋変数」からフォームの回答を入れる</div></li>
     </ol>
     <div class="prompt">
       <header><div><span class="id">3-B</span><span class="where">「Gemini に相談」の指示に貼る</span></div><button type="button">コピー</button></header>
@@ -665,18 +669,28 @@ AIや自動化で効果が大きそうなものを3つ選んで、理由を一�
 急ぎの確認: 「要確認」か「なし」。要確認のときは理由を一言
 してほしくないこと: 書かれていないことを足さない。人の名前を書かない。</pre>
     </div>
-    <ol class="steps" start="5">
-      <li><div>「シートに行を追加」のステップで、列に「回答日時」「クラス」と、Gemini の結果を入れる</div></li>
-      <li><div>フォームに練習の回答を送る（下の3件から1つ以上）。「テスト実行」で、シートと Chat に届くかを確かめる</div></li>
+    <ol class="steps" start="7">
+      <li><div>「シートに行を追加」のステップを開き、シートは<b>「要約」タブ</b>を選ぶ。列には、次の変数を「＋変数」から入れる
+        <div class="tbl"><table>
+          <thead><tr><th>シートの列</th><th>入れる変数（Studio での表示）</th></tr></thead>
+          <tbody>
+            <tr><td>回答日時</td><td><b>応答の時間</b>（「希望の日時」ではありません）</td></tr>
+            <tr><td>クラス</td><td>クラス</td></tr>
+            <tr><td>Geminiの結果</td><td>「Gemini に相談」の結果</td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">タブを選んでいないと「必須項目がありません」と出て、テスト実行が押せません。</p></div></li>
+      <li><div>フォームに練習の回答を送る（下の3件から1つ以上）。「テスト実行」で、シートの「要約」タブと Chat に届くかを確かめる
+        <p class="note">テスト実行でも、Chat の通知は実際に届きます。届くのは自分だけです。</p></div></li>
     </ol>
     <details class="fold l">
       <summary>練習用の回答（3件・架空）を見る</summary>
       <div class="tbl"><table>
         <thead><tr><th>クラス</th><th>希望の日時</th><th>相談したいこと</th><th>連絡事項</th></tr></thead>
         <tbody>
-          <tr><td>2年A組</td><td>1月14日（水）16時／1月15日（木）16時30分</td><td>卒業後に就職するか進学するか迷っている</td><td>特になし</td></tr>
-          <tr><td>1年B組</td><td>1月16日（金）15時30分</td><td>最近、朝起きられず遅刻が続いている</td><td>電話での面談もできれば希望します</td></tr>
-          <tr><td>2年C組</td><td>1月13日（火）17時</td><td>資格試験の勉強の進め方を相談したい</td><td>部活動のあとなので、遅めの時間を希望します</td></tr>
+          <tr><td>2年A組</td><td>1月13日（水）16時／1月14日（木）16時30分</td><td>卒業後に就職するか進学するか迷っている</td><td>特になし</td></tr>
+          <tr><td>1年B組</td><td>1月15日（金）15時30分</td><td>最近、朝起きられず遅刻が続いている</td><td>電話での面談もできれば希望します</td></tr>
+          <tr><td>2年C組</td><td>1月12日（火）17時</td><td>資格試験の勉強の進め方を相談したい</td><td>部活動のあとなので、遅めの時間を希望します</td></tr>
         </tbody>
       </table></div>
     </details>
@@ -706,7 +720,7 @@ AIや自動化で効果が大きそうなものを3つ選んで、理由を一�
         </tbody>
       </table></div>
     </details>
-    <ol class="steps" start="7">
+    <ol class="steps" start="9">
       <li><div>シートに貯まった要約を見て、どの面談から先に入れるかを、隣の先生と話す</div></li>
       <li><div>練習だけの人は、フローをオンにしないで閉じる</div></li>
     </ol>
