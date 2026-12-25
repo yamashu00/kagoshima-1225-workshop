@@ -226,6 +226,12 @@ table.plan td.ng{opacity:.7}
 .shots-l figcaption{font-size:13px;line-height:1.6}
 .shots-l figcaption b{font-family:var(--f-display);font-weight:800;font-size:17px;margin-right:4px}
 @media (max-width:640px){.shots-l{grid-template-columns:1fr}}
+.today{padding-block:20px;border-bottom:1px solid var(--hair);display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.today-label{font-weight:900;font-size:16px;color:var(--accent)}
+.today-btn{font-size:16px;padding:8px 16px;border-color:var(--accent);color:var(--accent)}
+.today-btn:hover{background:var(--accent);color:var(--paper)}
+.today-btn img.ico{width:22px;height:22px}
+.today .note{flex-basis:100%;margin:0}
 .example{border:2px dashed var(--inv-fg);padding:16px 18px 10px;margin:28px 0 18px}
 .ex-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:4px}
 .ex-label{font-family:var(--f-display);font-weight:800;font-size:13px;letter-spacing:.14em;background:var(--inv-fg);color:var(--inv-bg);padding:3px 12px}
@@ -298,6 +304,12 @@ footer{border-top:6px solid var(--line);margin-top:56px;padding-top:18px;font-si
     <div><b>使うもの</b>学校の Google アカウント・Chrome</div>
   </div>
 </header>
+
+<div class="today">
+  <div class="today-label">今日のスライド</div>
+  <a class="btn-link today-btn" href="https://docs.google.com/presentation/d/1P1wZhzwVdGe6__vNZnquH4RqKgAmOV5Ja4FXgqlXvbI/edit?usp=sharing" target="_blank" rel="noopener"><img class="ico" src="img/icons/slides.png" alt="">スライドを開く（Google スライド）</a>
+  <p class="note">講師が映しているスライドと同じものです。手元で見返したいときに開いてください。</p>
+</div>
 
 <nav class="toc" id="toc" aria-label="目次">
   <div class="toc-title">目次</div>
