@@ -217,6 +217,8 @@ tr.core td.t{color:var(--accent)}
 table.plan td.ok{font-weight:700}
 table.plan td.ng{opacity:.7}
 .shots-l{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 14px}
+.shots-l.one{grid-template-columns:minmax(0,1fr);max-width:720px}
+.shots-l.one figcaption b:empty{display:none}
 .shots-l.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (max-width:640px){.shots-l.two{grid-template-columns:1fr}}
 .shots-l figure{margin:0;min-width:0;display:grid;gap:6px;align-content:start}
@@ -678,6 +680,11 @@ AIや自動化で効果が大きそうなものを3つ選んで、理由を一�
 急ぎの確認: 「要確認」か「なし」。要確認のときは理由を一言
 してほしくないこと: 書かれていないことを足さない。人の名前を書かない。</pre>
     </div>
+    <details class="fold l">
+      <summary>画面で見る（3-B を貼ったあと）</summary>
+      <div class="shots-l one"><figure><img src="img/screens/w3-gemini.png" alt="Workspace Studio の「Gemini に相談」の設定。指示の欄に 3-B を貼り、《 》の所をフォームの回答の変数（クラス・希望の日時・相談したいこと・連絡事項）に置き換えている" loading="lazy"><figcaption><b></b>　「Gemini に相談」：もとの文を消して 3-B を貼り、《 》を「＋変数」で置き換える（手順 6）</figcaption></figure></div>
+      <p class="note">《 》の所は、文字を消してから「＋変数」を押し、フォームの質問の名前を選ぶと、青い枠の変数が入ります。画面はイメージです。</p>
+    </details>
     <ol class="steps" start="7">
       <li><div>「シートに行を追加」のステップを開き、シートは<b>「要約」タブ</b>を選ぶ。列には、次の変数を「＋変数」から入れる
         <div class="tbl"><table>
@@ -693,13 +700,14 @@ AIや自動化で効果が大きそうなものを3つ選んで、理由を一�
         <p class="note">テスト実行でも、Chat の通知は実際に届きます。届くのは自分だけです。</p></div></li>
     </ol>
     <details class="fold l">
-      <summary>画面で見る（5枚）</summary>
+      <summary>画面で見る（6枚）</summary>
       <div class="shots-l">
         <figure><img src="img/screens/w3-pub.png" alt="フォームの編集画面。右上の「公開」ボタンを赤い枠で囲んでいる" loading="lazy"><figcaption><b>1</b>　質問を4つ作ったら、右上の「公開」（手順 2）</figcaption></figure>
         <figure><img src="img/screens/w3-link.png" alt="フォームの「回答」タブと「スプレッドシートにリンク」ボタンを赤い枠で囲んでいる" loading="lazy"><figcaption><b>2</b>　「回答」タブ →「スプレッドシートにリンク」（手順 3）</figcaption></figure>
         <figure><img src="img/screens/w3-tab.png" alt="スプレッドシートの左下の「＋」と「要約」タブ、1行目の見出し「回答日時」「クラス」「Geminiの結果」を赤い枠で囲んでいる" loading="lazy"><figcaption><b>3</b>　左下の「＋」で「要約」タブを作り、1行目に見出しを3つ（手順 4）</figcaption></figure>
-        <figure><img src="img/screens/w3-row.png" alt="Workspace Studio の「シートに行を追加」の設定。シートのタブに「要約」、回答日時の列に変数「応答の時間」を入れている" loading="lazy"><figcaption><b>4</b>　「シートに行を追加」：タブは「要約」、回答日時は「応答の時間」（手順 7）</figcaption></figure>
-        <figure><img src="img/screens/w3-test.png" alt="テスト実行の結果。4つのステップすべてに成功の印がつき、Gemini の要約が表示されている" loading="lazy"><figcaption><b>5</b>　練習の回答を送ってから「テスト実行」。4つとも成功すれば完成（手順 8）</figcaption></figure>
+        <figure><img src="img/screens/w3-gemini.png" alt="Workspace Studio の「Gemini に相談」の設定。指示の欄に 3-B を貼り、《 》の所をフォームの回答の変数（クラス・希望の日時・相談したいこと・連絡事項）に置き換えている" loading="lazy"><figcaption><b>4</b>　「Gemini に相談」：もとの文を消して 3-B を貼り、《 》を「＋変数」で置き換える（手順 6）</figcaption></figure>
+        <figure><img src="img/screens/w3-row.png" alt="Workspace Studio の「シートに行を追加」の設定。シートのタブに「要約」、回答日時の列に変数「応答の時間」を入れている" loading="lazy"><figcaption><b>5</b>　「シートに行を追加」：タブは「要約」、回答日時は「応答の時間」（手順 7）</figcaption></figure>
+        <figure><img src="img/screens/w3-test.png" alt="テスト実行の結果。4つのステップすべてに成功の印がつき、Gemini の要約が表示されている" loading="lazy"><figcaption><b>6</b>　練習の回答を送ってから「テスト実行」。4つとも成功すれば完成（手順 8）</figcaption></figure>
       </div>
       <p class="note">画面はイメージです。実際の画面とは細かい所が違うことがあります。</p>
     </details>
